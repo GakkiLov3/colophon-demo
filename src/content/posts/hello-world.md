@@ -40,3 +40,5 @@ $$
 ```js
 const hello = "world";
 ```
+
+![示例插图](/uploads/mxil492h-4v9mv.png)

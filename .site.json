@@ -1,11 +1,11 @@
 {
-	"id": "cactus",
-	"name": "Astro Cactus",
-	"demo": "",
+	"id": "sphere",
+	"name": "Astro Sphere",
+	"demo": "https://astro-sphere-demo.vercel.app",
 	"build": {
-		"packageManager": "pnpm",
-		"node": "24",
-		"command": "pnpm build",
+		"packageManager": "npm",
+		"node": "20",
+		"command": "npm run build",
 		"output": "dist",
 		"rewriteBase": true
 	},
@@ -48,7 +48,7 @@
 			"label": "每页文章数",
 			"labelEn": "Posts per page",
 			"type": "number",
-			"default": 10,
+			"default": 8,
 			"min": 1,
 			"max": 50,
 			"group": "content"

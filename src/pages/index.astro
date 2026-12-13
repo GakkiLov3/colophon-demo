@@ -1,65 +1,200 @@
 ---
-import { t } from "../i18n";
-import type { CollectionEntry } from "astro:content";
-import PostPreview from "@/components/blog/PostPreview.astro";
-import SocialList from "@/components/SocialList.astro";
-import profile from "@/data/profile.json";
-import { getAllPosts } from "@/data/post";
-import PageLayout from "@/layouts/Base.astro";
-import { collectionDateSort } from "@/utils/date";
+import { t } from "../i18n"
+import profile from "../data/profile.json"
+import { getCollection } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import ArrowCard from "@components/ArrowCard"
+import { SITE, SOCIALS } from "@consts"
+import TwinklingStars from "@components/TwinklingStars.astro"
+import MeteorShower from "@components/MeteorShower.astro"
 
-// Posts
-const MAX_POSTS = 10;
-const allPosts = await getAllPosts();
-const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
-const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
+const posts = (await getCollection("posts"))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0))
+  .slice(0, 3)
 
-// Pinned Posts, set to a max of 3;
-const MAX_PINNED_POSTS = 3;
-const pinnedPosts = allPostsByDate
-	.values()
-	.filter((p) => p.data.pinned)
-	.take(MAX_PINNED_POSTS)
-	.toArray();
-
-const heading = profile.name || t("home");
-const intro = profile.bio || profile.tagline || "";
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0) || (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0))
+  .slice(0, 3)
 ---
 
-<PageLayout meta={{ title: t("home") }}>
-	<section>
-		<h1 class="title mb-6">{heading}</h1>
-		{intro && <p class="mb-4 leading-relaxed">{intro}</p>}
-		<SocialList />
-	</section>
-	{
-		pinnedPosts.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title mb-6 text-xl">{t("pinned")}</h2>
-				<ul class="space-y-4" role="list">
-					{pinnedPosts.map((p) => (
-						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-							<PostPreview post={p} />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
-	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">{t("posts")}</a></h2>
-		{
-			latestPosts.length === 0 ? (
-				<p class="text-muted">{t("noPosts")}</p>
-			) : (
-				<ul class="space-y-4" role="list">
-					{latestPosts.map((p) => (
-						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-							<PostPreview post={p} />
-						</li>
-					))}
-				</ul>
-			)
-		}
-	</section>
+<PageLayout title={t("home")} description={SITE.DESCRIPTION}>
+
+  <!-- Light Mode: Particles -->
+  <div class="absolute inset-0 block dark:hidden">
+    <div id="particles1" class="fixed inset-0"></div>
+    <div id="particles2" class="fixed inset-0"></div>
+    <div id="particles3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Stars -->
+  <div class="absolute inset-0 bg-black hidden dark:block">
+    <div id="stars1" class="fixed inset-0"></div>
+    <div id="stars2" class="fixed inset-0"></div>
+    <div id="stars3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Twinkling Stars / Meteors -->
+  <div id="galaxy" class="fixed inset-0">
+    <div class="hidden dark:block">
+      <TwinklingStars/>
+      <MeteorShower/>
+    </div>
+  </div>
+
+  <script is:inline src="/js/bg.js"></script>
+
+  <!-- HERO -->
+  <section class="relative h-screen w-full">
+    <div id="planetcont" class="animate absolute inset-0 top-1/4 overflow-hidden">
+      <div id="crescent" class="absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%">
+        <div id="planet" class="w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center">
+          <div id="blur" class="w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl"/>
+        </div>
+      </div>
+    </div>
+    <div class="animate absolute h-full w-full flex items-center justify-center">
+      <div class="relative w-full h-full flex items-center justify-center">
+        <div class="p-5 text-center">
+          {profile.tagline && (
+            <p class="animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75">
+              {profile.tagline}
+            </p>
+          )}
+          <h1 class="animated text-2xl md:text-3xl lg:text-4xl font-bold text-black dark:text-white mt-1">
+            {profile.name || SITE.TITLE}
+          </h1>
+          {profile.bio && (
+            <p class="animated text-sm md:text-base lg:text-lg opacity-75 mt-2 max-w-xl mx-auto">
+              {profile.bio}
+            </p>
+          )}
+          <div id="ctaButtons" class="animated flex flex-wrap gap-4 justify-center mt-5">
+            <a href="/posts/" class="py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend">
+              {t("readBlog")}
+            </a>
+            <a href="/projects/" class="py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend">
+              {t("viewWork")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative bg-white dark:bg-black">
+    <div class="mx-auto max-w-screen-sm p-5 space-y-24 pb-16">
+
+      <!-- About Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between">
+            <h2 class="font-semibold text-black dark:text-white">
+              {t("aboutMe")}
+            </h2>
+            <a href="/about/" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                {t("readMore")}
+              </span>
+            </a>
+          </div>
+          <p class="leading-relaxed">
+            {profile.bio || profile.tagline || SITE.DESCRIPTION}
+          </p>
+        </div>
+      </section>
+
+      <!-- Posts Preview Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between">
+            <h2 class="font-semibold text-black dark:text-white">
+              {t("recentPosts")}
+            </h2>
+            <a href="/posts/" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                {t("allPosts")}
+              </span>
+            </a>
+          </div>
+          {posts.length === 0 ? (
+            <p class="text-sm opacity-75">{t("noPosts")}</p>
+          ) : (
+            <ul class="space-y-4">
+              {posts.map((post) => (
+                <li>
+                  <ArrowCard entry={post} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <!-- Project Preview Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between">
+            <h2 class="font-semibold text-black dark:text-white">
+              {t("recentProjects")}
+            </h2>
+            <a href="/projects/" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                {t("allProjects")}
+              </span>
+            </a>
+          </div>
+          {projects.length === 0 ? (
+            <p class="text-sm opacity-75">{t("noProjects")}</p>
+          ) : (
+            <ul class="space-y-4">
+              {projects.map((project) => (
+                <li>
+                  <ArrowCard entry={project} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      {SOCIALS.length > 0 && (
+        <section class="animate">
+          <div>
+            <h2 class="font-semibold text-black dark:text-white">
+              {t("letsConnect")}
+            </h2>
+            <p class="mt-1">
+              {t("connectDesc")}
+            </p>
+            <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min">
+              {SOCIALS.map(social => (
+                <>
+                  <div class="col-span-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap truncate">
+                      {social.NAME}
+                    </span>
+                  </div>
+                  <div class="col-span-3 truncate">
+                    <a
+                      href={social.HREF}
+                      target={social.HREF.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend"
+                    >
+                      <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                        {social.TEXT}
+                      </span>
+                    </a>
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
 </PageLayout>

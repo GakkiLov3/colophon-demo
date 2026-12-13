@@ -1,24 +1,40 @@
 ---
-import { render } from "astro:content";
-import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { getAllPosts } from "@/data/post";
-import PostLayout from "@/layouts/BlogPost.astro";
+import { type CollectionEntry, getCollection } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
+import ArticleTopLayout from "@layouts/ArticleTopLayout.astro"
+import ArticleBottomLayout from "@layouts/ArticleBottomLayout.astro"
 
-// if you're using an adaptor in SSR mode, getStaticPaths wont work -> https://docs.astro.build/en/guides/routing/#modifying-the-slug-example-for-ssr
-export const getStaticPaths = (async () => {
-	const blogEntries = await getAllPosts();
-	return blogEntries.map((post) => ({
-		params: { slug: post.id },
-		props: { post },
-	}));
-}) satisfies GetStaticPaths;
+export async function getStaticPaths() {
+  const posts = (await getCollection("posts")).filter((post) => !post.data.draft)
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: post,
+  }))
+}
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-
-const { post } = Astro.props;
-const { Content } = await render(post);
+type Props = CollectionEntry<"posts">
+const post = Astro.props
+const { title, description, cover, published, tags } = post.data
 ---
 
-<PostLayout post={post}>
-	<Content />
-</PostLayout>
+<PageLayout
+  title={title}
+  description={description}
+  image={cover || undefined}
+  articleDate={published ? published.toISOString() : undefined}
+  tags={tags}
+  isArticle={true}
+>
+  <TopLayout>
+    <div class="animate">
+      <ArticleTopLayout entry={post} />
+    </div>
+  </TopLayout>
+  <BottomLayout>
+    <div class="animate">
+      <ArticleBottomLayout entry={post} />
+    </div>
+  </BottomLayout>
+</PageLayout>

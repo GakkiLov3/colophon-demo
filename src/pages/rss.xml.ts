@@ -1,21 +1,31 @@
-import rss from "@astrojs/rss";
-import { getAllPosts } from "@/data/post";
-import { siteConfig, siteFeatures } from "@/site.config";
-import { collectionDateSort } from "@/utils/date";
+import rss from "@astrojs/rss"
+import { getCollection } from "astro:content"
+import { SITE, siteFeatures } from "@consts"
 
-export const GET = async () => {
-	const posts = siteFeatures.rss ? (await getAllPosts()).sort(collectionDateSort) : [];
-	const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+type Context = {
+  site: string
+}
 
-	return rss({
-		title: siteConfig.title,
-		description: siteConfig.description || siteConfig.title,
-		site: import.meta.env.SITE,
-		items: posts.map((post) => ({
-			title: post.data.title,
-			description: post.data.description,
-			pubDate: post.data.published,
-			link: `${base}/posts/${post.id}/`,
-		})),
-	});
-};
+export async function GET(context: Context) {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, "")
+  const posts = siteFeatures.rss ? (await getCollection("posts")).filter((item) => !item.data.draft) : []
+  const projects = siteFeatures.rss ? (await getCollection("projects")).filter((item) => !item.data.draft) : []
+
+  const items = [...posts, ...projects]
+
+  items.sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0))
+
+  return rss({
+    title: SITE.TITLE,
+    description: SITE.DESCRIPTION,
+    site: context.site,
+    items: items.map((item) => ({
+      title: item.data.title,
+      description: item.data.description,
+      ...(item.data.published ? { pubDate: item.data.published } : {}),
+      link: item.collection === "posts"
+        ? `${base}/posts/${item.slug}/`
+        : `${base}/projects/${item.slug}/`,
+    })),
+  })
+}

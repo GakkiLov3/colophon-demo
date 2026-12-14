@@ -3,18 +3,18 @@
   "lang": "zh_CN",
   "features": {
     "rss": true,
-    "robots": true,
-    "katex": true
+    "katex": true,
+    "robots": true
+  },
+  "postsPerPage": 2,
+  "verification": {
+    "google": "",
+    "bing": ""
   },
   "analytics": {
     "id": "demo",
     "showOnSite": true
   },
-  "verification": {
-    "google": "",
-    "bing": ""
-  },
-  "postsPerPage": 2,
   "identity": {
     "logo": "/uploads/mxk3vplt-5mqll.png",
     "favicon": "/uploads/mxk3vplt-5mqll.png",

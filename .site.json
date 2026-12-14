@@ -1,13 +1,12 @@
 {
-	"id": "cactus",
-	"name": "Astro Cactus",
-	"demo": "",
+	"id": "fuwari",
+	"name": "Fuwari",
+	"demo": "https://fuwari.vercel.app",
 	"build": {
 		"packageManager": "pnpm",
-		"node": "24",
+		"node": "22",
 		"command": "pnpm build",
-		"output": "dist",
-		"rewriteBase": true
+		"output": "dist"
 	},
 	"content": {
 		"posts": "src/content/posts",
@@ -30,7 +29,9 @@
 	],
 	"languages": [
 		"zh_CN",
-		"en"
+		"zh_TW",
+		"en",
+		"ko"
 	],
 	"options": [
 		{
@@ -48,7 +49,7 @@
 			"label": "每页文章数",
 			"labelEn": "Posts per page",
 			"type": "number",
-			"default": 10,
+			"default": 8,
 			"min": 1,
 			"max": 50,
 			"group": "content"
@@ -60,6 +61,16 @@
 			"type": "boolean",
 			"default": true,
 			"group": "features"
+		},
+		{
+			"key": "features.katex",
+			"label": "数学公式（KaTeX）",
+			"labelEn": "Maths (KaTeX)",
+			"type": "boolean",
+			"default": true,
+			"group": "features",
+			"hint": "关掉后构建更快，但文章里的 $公式$ 不会再排版。",
+			"hintEn": "Turning it off builds faster, but $math$ will not typeset."
 		}
 	],
 	"routes": [
@@ -67,11 +78,6 @@
 			"path": "/",
 			"label": "首页",
 			"labelEn": "Home"
-		},
-		{
-			"path": "/posts/",
-			"label": "文章",
-			"labelEn": "Posts"
 		},
 		{
 			"path": "/archive/",

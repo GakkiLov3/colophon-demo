@@ -6,9 +6,9 @@
     "showOnSite": true
   },
   "identity": {
-    "footer": "© 2026 测试页脚",
     "logo": "/uploads/mxk3vplt-5mqll.png",
-    "favicon": "/uploads/mxk3vplt-5mqll.png"
+    "favicon": "/uploads/mxk3vplt-5mqll.png",
+    "footer": "© 2026 测试页脚"
   },
   "verification": {
     "google": "",
@@ -19,5 +19,5 @@
     "rss": true,
     "katex": true
   },
-  "lang": "zh_CN"
+  "lang": "en"
 }

@@ -1,9 +1,9 @@
 ---
-title: "示例作品"
+title: "作品集模板"
 cover: ""
-link: "https://example.com"
-description: "一句话说明这个作品是什么、你做了什么。"
+link: "https://colophonapp.pages.dev/"
+description: "一个可以直接改成你自己的作品集页面。"
 order: 1
 ---
 
-作品详情可以写在这里，但在列表页只会显示上面的描述。
+这个作品条目用来演示列表页的排版。把 `title`、`description` 和 `link` 换成你自己的就行。

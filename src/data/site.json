@@ -12,12 +12,12 @@
     "bing": ""
   },
   "analytics": {
-    "id": "demo",
-    "showOnSite": true
+    "id": "",
+    "showOnSite": false
   },
   "identity": {
     "logo": "/uploads/mxk3vplt-5mqll.png",
     "favicon": "/uploads/mxk3vplt-5mqll.png",
-    "footer": "© 2026 测试页脚"
+    "footer": "© 2026 Colophon Demo"
   }
 }

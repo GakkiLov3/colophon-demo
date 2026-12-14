@@ -1,17 +1,20 @@
 ---
-import PageLayout from "@/layouts/Base.astro";
-import { t } from "../i18n";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
 
-const meta = {
-	description: t("notFoundDesc"),
-	title: `404 · ${t("notFoundTitle")}`,
-};
+const title = i18n(I18nKey.notFoundTitle);
+const description = i18n(I18nKey.notFoundDescription);
 ---
 
-<PageLayout meta={meta}>
-	<h1 class="title mb-6">404 | {t("notFoundTitle")}</h1>
-	<p class="mb-8">{t("notFoundBody")}</p>
-	<a class="cactus-link inline-block font-semibold" href="/">
-		← {t("backToHome")}
-	</a>
-</PageLayout>
+<MainGridLayout title={`404 · ${title}`} description={description}>
+    <div class="card-base px-8 py-10">
+        <p class="text-sm font-mono text-[var(--primary)] mb-2">404</p>
+        <h1 class="text-3xl font-bold text-black/90 dark:text-white/90 mb-3">{title}</h1>
+        <p class="text-black/70 dark:text-white/70 mb-6">{description}</p>
+        <a href={url("/")} class="btn-regular rounded-lg px-4 py-2.5 text-sm font-medium inline-flex items-center">
+            {i18n(I18nKey.backToHome)}
+        </a>
+    </div>
+</MainGridLayout>

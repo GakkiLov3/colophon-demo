@@ -1,43 +1,32 @@
-import rss from "@astrojs/rss";
-import { getSortedPosts } from "@utils/content-utils";
-import { url } from "@utils/url-utils";
-import type { APIContext } from "astro";
-import MarkdownIt from "markdown-it";
-import sanitizeHtml from "sanitize-html";
-import { siteConfig, siteFeatures } from "@/config";
+import rss from "@astrojs/rss"
+import { getCollection } from "astro:content"
+import { SITE, siteFeatures } from "@consts"
 
-const parser = new MarkdownIt();
-
-function stripInvalidXmlChars(str: string): string {
-	return str.replace(
-		// biome-ignore lint/suspicious/noControlCharactersInRegex: https://www.w3.org/TR/xml/#charsets
-		/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFDD0-\uFDEF\uFFFE\uFFFF]/g,
-		"",
-	);
+type Context = {
+  site: string
 }
 
-export async function GET(context: APIContext) {
-	const blog = siteFeatures.rss ? await getSortedPosts() : [];
-	const feedSite = new URL(import.meta.env.BASE_URL, context.site ?? "https://example.com/").href;
+export async function GET(context: Context) {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, "")
+  const feedSite = new URL(import.meta.env.BASE_URL, context.site).href
+  const posts = siteFeatures.rss ? (await getCollection("posts")).filter((item) => !item.data.draft) : []
+  const projects = siteFeatures.rss ? (await getCollection("projects")).filter((item) => !item.data.draft) : []
 
-	return rss({
-		title: siteConfig.title,
-		description: siteConfig.subtitle || "No description",
-		site: feedSite,
-		items: blog.map((post) => {
-			const content =
-				typeof post.body === "string" ? post.body : String(post.body || "");
-			const cleanedContent = stripInvalidXmlChars(content);
-			return {
-				title: post.data.title,
-				pubDate: post.data.published,
-				description: post.data.description || "",
-				link: url(`/posts/${post.slug}/`),
-				content: sanitizeHtml(parser.render(cleanedContent), {
-					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
-				}),
-			};
-		}),
-		customData: `<language>${siteConfig.lang}</language>`,
-	});
+  const items = [...posts, ...projects]
+
+  items.sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0))
+
+  return rss({
+    title: SITE.TITLE,
+    description: SITE.DESCRIPTION,
+    site: feedSite,
+    items: items.map((item) => ({
+      title: item.data.title,
+      description: item.data.description,
+      ...(item.data.published ? { pubDate: item.data.published } : {}),
+      link: item.collection === "posts"
+        ? `${base}/posts/${item.slug}/`
+        : `${base}/projects/${item.slug}/`,
+    })),
+  })
 }

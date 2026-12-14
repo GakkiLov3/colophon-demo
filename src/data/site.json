@@ -1,23 +1,23 @@
 {
   "themeColorHue": 240,
-  "postsPerPage": 2,
+  "lang": "en",
+  "features": {
+    "rss": true,
+    "robots": true,
+    "katex": true
+  },
   "analytics": {
     "id": "demo",
     "showOnSite": true
-  },
-  "identity": {
-    "logo": "/uploads/mxk3vplt-5mqll.png",
-    "favicon": "/uploads/mxk3vplt-5mqll.png",
-    "footer": "© 2026 测试页脚"
   },
   "verification": {
     "google": "",
     "bing": ""
   },
-  "features": {
-    "robots": true,
-    "rss": true,
-    "katex": true
-  },
-  "lang": "en"
+  "postsPerPage": 2,
+  "identity": {
+    "logo": "/uploads/mxk3vplt-5mqll.png",
+    "favicon": "/uploads/mxk3vplt-5mqll.png",
+    "footer": "© 2026 测试页脚"
+  }
 }

@@ -1,6 +1,7 @@
 import profile from "./data/profile.json";
 import siteOptions from "./data/site.json";
 import { resolveBuildLang } from "./_colophon/i18n";
+import { isSafeAssetUrl, isSafeLink } from "./_colophon/social";
 import type {
 	ExpressiveCodeConfig,
 	LicenseConfig,
@@ -32,20 +33,6 @@ export const siteLanguages: string[] = (() => {
 })();
 
 export const siteDefaultLanguage = siteLanguages[0];
-
-const isSafeLink = (href: string): boolean => {
-	const clean = href.trim();
-	return (
-		(clean.startsWith("/") && !clean.startsWith("//")) ||
-		/^https?:\/\//i.test(clean) ||
-		/^mailto:/i.test(clean)
-	);
-};
-
-const isSafeAssetUrl = (href: string): boolean => {
-	const clean = href.trim();
-	return (clean.startsWith("/") && !clean.startsWith("//")) || /^https?:\/\//i.test(clean);
-};
 
 /** 站点级分享图（src/data/site.json#shareImage）：文章无封面时的回退，空值用主题默认 */
 const rawShareImage = (siteOptions as { shareImage?: unknown }).shareImage;
@@ -189,7 +176,7 @@ const iconFor = (name: string): string => {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: profile.avatar || "assets/images/demo-avatar.png",
+	avatar: profile.avatar || "",
 	name: profile.name || (isZhBuild ? "你的名字" : "Author"),
 	bio: profile.bio || profile.tagline || "",
 	links: (profile.social ?? [])

@@ -47,11 +47,24 @@ enum I18nKey {
 	content = "content",
 	notes = "notes",
 	noNotes = "noNotes",
-	notesCalendar = "notesCalendar",
+	notesHeatmap = "notesHeatmap",
 	notesTimeline = "notesTimeline",
-	notesTagged = "notesTagged",
-	filterByTag = "filterByTag",
-	backToNotes = "backToNotes",
+	notesHeatmapHint = "notesHeatmapHint",
+	notesFew = "notesFew",
+	notesMany = "notesMany",
+
+	displaySettings = "displaySettings",
+	openMenu = "openMenu",
+	backToTop = "backToTop",
+	previousPage = "previousPage",
+	nextPage = "nextPage",
+	pageLabel = "pageLabel",
+	themeMode = "themeMode",
+	skipToContent = "skipToContent",
+	pagination = "pagination",
+	searchPanel = "searchPanel",
+	resetToDefault = "resetToDefault",
+	viewSource = "viewSource",
 }
 
 export default I18nKey;

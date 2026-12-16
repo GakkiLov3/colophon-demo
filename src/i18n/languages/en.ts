@@ -37,6 +37,7 @@ export const en: Translation = {
 	[Key.license]: "License",
 
 	[Key.projects]: "Projects",
+	[Key.posts]: "Posts",
 	[Key.noProjects]: "No projects yet. Add a .md file under src/content/projects to list one here.",
 	[Key.noPosts]: "No posts yet.",
 	[Key.viewProject]: "View project ↗",
@@ -44,4 +45,14 @@ export const en: Translation = {
 	[Key.notFoundTitle]: "Page not found",
 	[Key.notFoundDescription]: "The page you are looking for does not exist or may have been moved.",
 	[Key.backToHome]: "Back to home",
+	[Key.copyCode]: "Copy code",
+	[Key.copied]: "Copied",
+	[Key.content]: "Content",
+	[Key.notes]: "Notes",
+	[Key.noNotes]: "No notes yet.",
+	[Key.notesCalendar]: "Notes calendar",
+	[Key.notesTimeline]: "Notes timeline",
+	[Key.notesTagged]: "Notes with this tag",
+	[Key.filterByTag]: "Filter by tag",
+	[Key.backToNotes]: "Back to notes",
 };

@@ -37,6 +37,7 @@ export const ko: Translation = {
 	[Key.license]: "라이선스",
 
 	[Key.projects]: "프로젝트",
+	[Key.posts]: "게시물",
 	[Key.noProjects]: "아직 프로젝트가 없습니다. src/content/projects에 .md 파일을 추가하세요.",
 	[Key.noPosts]: "아직 게시물이 없습니다.",
 	[Key.viewProject]: "프로젝트 보기 ↗",
@@ -44,4 +45,14 @@ export const ko: Translation = {
 	[Key.notFoundTitle]: "페이지를 찾을 수 없습니다",
 	[Key.notFoundDescription]: "요청하신 페이지가 존재하지 않거나 이동되었습니다.",
 	[Key.backToHome]: "홈으로 돌아가기",
+	[Key.copyCode]: "코드 복사",
+	[Key.copied]: "복사됨",
+	[Key.content]: "콘텐츠",
+	[Key.notes]: "노트",
+	[Key.noNotes]: "아직 노트가 없습니다.",
+	[Key.notesCalendar]: "노트 달력",
+	[Key.notesTimeline]: "노트 타임라인",
+	[Key.notesTagged]: "이 태그가 붙은 노트",
+	[Key.filterByTag]: "태그로 필터",
+	[Key.backToNotes]: "노트로 돌아가기",
 };

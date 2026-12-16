@@ -2,6 +2,7 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
+import { normalizeNotes } from "../_colophon/notes";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
@@ -72,6 +73,15 @@ export async function getTagList(): Promise<Tag[]> {
 	});
 
 	return keys.map((key) => ({ name: key, count: countMap[key] }));
+}
+
+export async function getContentCounts(): Promise<{ posts: number; projects: number; notes: number }> {
+	const posts = await getCollection("posts", ({ data }) => {
+		return import.meta.env.PROD ? data.draft !== true : true;
+	});
+	const projects = await getCollection("projects");
+	const notes = normalizeNotes(await getCollection("notes"));
+	return { posts: posts.length, projects: projects.length, notes: notes.length };
 }
 
 export type Category = {

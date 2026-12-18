@@ -1,7 +1,7 @@
 {
 	"id": "fuwari",
 	"name": "Fuwari",
-	"demo": "https://gakkilov3.github.io/colophon-demo/",
+	"demo": "https://gakkilov3.github.io/colophon-fuwari/",
 	"build": {
 		"packageManager": "pnpm",
 		"node": "22",
@@ -153,7 +153,8 @@
 			"themeColor",
 			"katex",
 			"banner",
-			"notes"
+			"notes",
+			"projects.detail"
 		]
 	}
 }

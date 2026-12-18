@@ -31,13 +31,14 @@ enum I18nKey {
 
 	author = "author",
 	publishedAt = "publishedAt",
-	license = "license",
 
 	projects = "projects",
 	posts = "posts",
 	noProjects = "noProjects",
 	noPosts = "noPosts",
 	viewProject = "viewProject",
+	readMore = "readMore",
+	backToProjects = "backToProjects",
 	noTagsYet = "noTagsYet",
 	notFoundTitle = "notFoundTitle",
 	notFoundDescription = "notFoundDescription",

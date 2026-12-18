@@ -1,6 +1,12 @@
+> **Colophon 官方演示站（Fuwari 主题）**
+> 在线站点：<https://gakkilov3.github.io/colophon-demo/> · 主仓库：<https://github.com/GakkiLov3/colophon> · [Releases](https://github.com/GakkiLov3/colophon/releases)
+> 这个仓库同时用作 Colophon 的真实发布验收与日常演示，内容通过 Colophon 工作台或 MCP 更新。
+
 # Colophon 主题 · Fuwari
 
 这是 Colophon 的默认主题。[Fuwari](https://github.com/saicaca/fuwari)（MIT）的改造版：内容目录统一到 Colophon 的约定，其余视觉与交互保持原样。
+
+- 项目与更新：[Colophon](https://github.com/GakkiLov3/colophon) · [Releases](https://github.com/GakkiLov3/colophon/releases)
 
 ## 内容放在哪
 

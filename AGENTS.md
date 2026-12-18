@@ -14,6 +14,7 @@
 
 - 文章：`src/content/posts/*.md` — frontmatter：title、published、description、tags、cover；正文为 Markdown。slug 只用英文小写、数字和连字符。
 - 作品：`src/content/projects/*.md` — frontmatter：title、cover、link、description、order、start、end；正文为 Markdown。
+- 单篇多语言：文章 / 作品 frontmatter 可写主语言 `lang`（如 `zh_CN`、`en`）；译文保存为同级 `<slug>.<locale>.md`，frontmatter 含 `translationOf: <slug>`、`lang: <locale>`、译文的 `title` / `description`，正文为译文 Markdown；封面、标签、日期、链接、时段等共享字段从主条目读取。删除主条目要同时删除其译文；列表和归档只列主条目。
 - 小笺：`src/content/notes/*.md` — 只有 frontmatter `date`（YYYY-MM-DD，真实日期）和 Markdown 正文；**不支持 tags**。
 - 个人资料：`src/data/profile.json` — JSON：name、tagline、avatar、bio、email、social[{name,url}]。
 - 关于页：`src/content/spec/about.md` — Markdown 正文；缺失时回退 profile.bio / tagline。

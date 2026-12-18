@@ -4,6 +4,7 @@ published: 2026-10-12
 description: "本来是想做一个猫窝，最后猫只喜欢盒子本身。"
 tags: ["动手记", "八两"]
 cover: "/uploads/cover-cat-2026-10-12.jpg"
+lang: "zh_CN"
 ---
 
 天气转凉以后，八两开始往我的椅子上挤。我想着给它做个猫窝，就用快递箱和旧T恤试了一次。

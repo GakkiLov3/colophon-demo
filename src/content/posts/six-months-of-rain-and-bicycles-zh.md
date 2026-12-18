@@ -4,6 +4,7 @@ published: 2026-08-09
 description: "运河边、窄房子、风里的自行车，还有我重新理解的「设计」。"
 tags: ["城市漫游", "荷兰"]
 cover: "/uploads/cover-canal-bike-2026-08-09.jpg"
+lang: "zh_CN"
 ---
 
 整理旧笔记的时候翻到去年春天的本子，才想起来在荷兰交换的那半年，好像一直在淋雨。

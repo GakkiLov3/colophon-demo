@@ -4,6 +4,7 @@ published: 2026-07-08
 description: "伞骨断了一根，扔掉之前先拆开看看。"
 tags: ["动手记"]
 cover: "/uploads/cover-umbrella-2026-07-08.jpg"
+lang: "zh_CN"
 ---
 
 杭州的梅雨季刚过，我的折叠伞就坏了一根伞骨。其实还能撑，只是收起来以后有一根铁条翘在外面，像个没来得及藏好的问号。

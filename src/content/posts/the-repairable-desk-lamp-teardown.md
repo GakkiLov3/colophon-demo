@@ -4,6 +4,7 @@ published: 2026-10-24
 description: "拆开一盏便宜的台灯，才看到它为什么便宜。"
 tags: ["毕业设计", "动手记"]
 cover: "/uploads/cover-lamp-2026-10-24.jpg"
+lang: "zh_CN"
 ---
 
 为了给毕业设计找参考，我在网上买了一盏四十块钱的台灯，打算拆开看看。

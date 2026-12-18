@@ -4,6 +4,7 @@ published: 2026-08-21
 description: "A small observation on spouts, water, and why the simplest things are hard to get right."
 tags: ["Design Notes"]
 cover: "/uploads/cover-kettle-2026-08-21.jpg"
+lang: "en"
 ---
 
 I have been using the same small enamel kettle almost every morning for two years. It is not a special kettle. It has a slightly chipped blue rim and a handle that gets hot if you fill it too high. But its spout is remarkable: when you pour, the water comes out in one clean line and stops cleanly when you tilt it back. No drip down the side. No little puddle on the counter.

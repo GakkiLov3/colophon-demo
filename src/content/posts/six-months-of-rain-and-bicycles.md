@@ -4,6 +4,7 @@ published: 2026-08-12
 description: "A slightly different version of a year I keep returning to."
 tags: ["City Walks"]
 cover: ""
+lang: "en"
 ---
 
 This is not a translation of what I wrote in Chinese a few days ago. It is the same half year, thought about again in English, which is what I usually do when I want to see what I actually remember.

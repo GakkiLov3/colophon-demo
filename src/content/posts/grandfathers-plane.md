@@ -4,6 +4,7 @@ published: 2026-06-27
 description: "老木工房里最安静的一件工具，和它教给我的事。"
 tags: ["动手记", "木工"]
 cover: "/uploads/cover-workbench-2026-06-27.jpg"
+lang: "zh_CN"
 ---
 
 端午回湖州，去爷爷的老木工房坐了一下午。

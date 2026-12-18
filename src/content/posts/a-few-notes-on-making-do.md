@@ -4,6 +4,7 @@ published: 2026-11-21
 description: "On couhe and liubai, two Chinese words I keep coming back to."
 tags: ["Design Notes", "Notes"]
 cover: ""
+lang: "en"
 ---
 
 Two Chinese words have been following me around this year.

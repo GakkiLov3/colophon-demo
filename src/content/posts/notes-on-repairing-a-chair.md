@@ -4,6 +4,7 @@ published: 2026-07-19
 description: "A wobbly wooden chair, a bottle of glue, and a few things I did not expect to learn."
 tags: ["Making Things"]
 cover: "/uploads/cover-chair-2026-07-19.jpg"
+lang: "en"
 ---
 
 The chair in my flat has been slightly wobbly since I moved in. It is an old wooden dining chair, painted a faded green, and it only wobbles when someone leans back — which, of course, is what everyone does.

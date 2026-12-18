@@ -4,6 +4,7 @@ published: 2026-09-28
 description: "Wood shavings, patience, and a wooden plane older than I am."
 tags: ["Making Things"]
 cover: ""
+lang: "en"
 ---
 
 My grandfather was a carpenter in a small town outside Huzhou. I spent many afternoons in his workshop when I was a child, mostly getting in the way. He never seemed to mind. He would give me a piece of scrap wood and let me hammer nails into it while he worked on a table or a door frame.

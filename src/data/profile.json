@@ -1,8 +1,13 @@
 {
   "name": "林小满",
-  "tagline": "设计、代码，和一些没想好的事。",
-  "avatar": "/uploads/mxil492h-4v9mv.png",
-  "bio": "一个本科生。这里放我的作品、文章和随手记。",
-  "email": "hello@example.com",
-  "social": []
+  "tagline": "半满 · 设计、代码，和一些没想好的事。",
+  "avatar": "/uploads/milo-avatar-2026-06-08.jpg",
+  "bio": "在杭州读工业设计的本科生，喜欢研究日常物件，也喜欢把没想好的事写下来。",
+  "email": "milo@half-full.example",
+  "social": [
+    {
+      "name": "Email",
+      "url": "mailto:milo@half-full.example"
+    }
+  ]
 }

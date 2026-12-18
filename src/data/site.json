@@ -1,17 +1,17 @@
 {
-  "themeColorHue": 240,
+  "themeColorHue": 158,
   "lang": "zh_CN",
   "features": {
     "rss": true,
     "katex": true,
     "robots": true
   },
-  "postsPerPage": 2,
+  "postsPerPage": 8,
   "banner": {
-    "src": "",
+    "src": "/uploads/banman-banner-2026-06-08.jpg",
     "position": "center"
   },
-  "shareImage": "",
+  "shareImage": "/uploads/banman-banner-2026-06-08.jpg",
   "verification": {
     "google": "",
     "bing": ""
@@ -21,8 +21,8 @@
     "showOnSite": false
   },
   "identity": {
-    "logo": "/uploads/mxk3vplt-5mqll.png",
-    "favicon": "/uploads/mxk3vplt-5mqll.png",
-    "footer": "© 2026 Colophon Demo"
+    "logo": "/uploads/banman-logo-2026-06-08.jpg",
+    "favicon": "/uploads/banman-logo-2026-06-08.jpg",
+    "footer": "© 2026 半满 · 林小满"
   }
 }

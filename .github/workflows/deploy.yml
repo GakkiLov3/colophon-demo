@@ -33,12 +33,14 @@ jobs:
         if: steps.check.outputs.ready == '1'
         run: |
           node -e 'const m=require("./.site.json");const b=m.build;console.log("PM="+b.packageManager);console.log("NODE_VERSION="+b.node);console.log("BUILD_CMD="+b.command);console.log("OUT_DIR="+b.output);console.log("REWRITE_BASE="+(b.rewriteBase?"1":"0"))' >> "$GITHUB_ENV"
-          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+          REPO_LC=$(printf '%s' "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')
+          OWNER_LC=$(printf '%s' "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          if [ "$REPO_LC" = "${OWNER_LC}.github.io" ]; then
             echo "BASE_PATH=/" >> "$GITHUB_ENV"
           else
             echo "BASE_PATH=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"
           fi
-          echo "SITE_URL=https://${{ github.repository_owner }}.github.io" >> "$GITHUB_ENV"
+          echo "SITE_URL=https://${OWNER_LC}.github.io" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.check.outputs.ready == '1'
@@ -67,7 +69,12 @@ jobs:
 
       - name: Rewrite base path
         if: steps.check.outputs.ready == '1' && env.REWRITE_BASE == '1'
-        run: node scripts/colophon-base.mjs
+        run: |
+          if [ ! -f scripts/colophon-base.mjs ]; then
+            echo "missing scripts/colophon-base.mjs; restore the skeleton helper before deploying" >&2
+            exit 1
+          fi
+          node scripts/colophon-base.mjs
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: steps.check.outputs.ready == '1'

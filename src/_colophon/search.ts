@@ -122,7 +122,9 @@ export function buildSearchRecords(
   const base = (baseInput || "/").endsWith("/") ? baseInput || "/" : `${baseInput}/`;
   const prefix = kind === "post" ? "posts" : "projects";
   const records: SearchRecord[] = [];
+  let bodyBudget = Math.max(0, maxBodyChars) * 30;
   for (const entry of entries) {
+    if (records.length >= 200) break;
     const data = (entry?.data ?? {}) as SearchEntryData;
     if (kind === "post" && data.draft === true) continue;
     const slug = String(entry.slug ?? entry.id ?? "").trim();
@@ -131,7 +133,9 @@ export function buildSearchRecords(
     if (!title) continue;
     const description = String(data.description ?? "").trim();
     const tags = Array.isArray(data.tags) ? data.tags.map((tag) => String(tag).trim()).filter(Boolean) : [];
-    const body = stripMarkdown(String(entry.body ?? "")).slice(0, maxBodyChars);
+    const available = Math.min(Math.max(0, maxBodyChars), bodyBudget);
+    const body = stripMarkdown(String(entry.body ?? "")).slice(0, available);
+    bodyBudget -= body.length;
     records.push({
       kind,
       title,

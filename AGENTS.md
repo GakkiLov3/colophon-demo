@@ -7,7 +7,7 @@
 
 - 仓库：`GakkiLov3/colophon-demo`
 - 公开地址：https://gakkilov3.github.io/colophon-demo/
-- 当前主题：fuwari / Fuwari
+- 当前主题：firefly / Firefly
 - 主题契约：仓库根 `.site.json`（只读；不要在这里修改主题文件或工作流）
 
 ## 内容位置（相对仓库根目录）

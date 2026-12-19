@@ -3,14 +3,10 @@
   "lang": "zh_CN",
   "features": {
     "rss": true,
-    "katex": true,
-    "robots": true
+    "robots": true,
+    "katex": true
   },
   "postsPerPage": 8,
-  "banner": {
-    "src": "/uploads/banman-banner-2026-06-08.jpg",
-    "position": "center"
-  },
   "shareImage": "/uploads/banman-banner-2026-06-08.jpg",
   "verification": {
     "google": "",
@@ -24,5 +20,9 @@
     "logo": "/uploads/banman-logo-2026-06-08.jpg",
     "favicon": "/uploads/banman-logo-2026-06-08.jpg",
     "footer": "© 2026 半满 · 林小满"
+  },
+  "banner": {
+    "src": "/uploads/banman-banner-2026-06-08.jpg",
+    "position": "center"
   }
 }

@@ -1,43 +1,24 @@
+import { getCollection } from "astro:content";
 import rss from "@astrojs/rss";
-import { getSortedPosts } from "@utils/content-utils";
-import { url } from "@utils/url-utils";
-import type { APIContext } from "astro";
-import MarkdownIt from "markdown-it";
-import sanitizeHtml from "sanitize-html";
-import { siteConfig, siteFeatures } from "@/config";
+import { siteBuildLang, siteDescription, siteRss, siteTitle } from "../site";
+import { localizeEntries } from "../_colophon/localized-content";
 
-const parser = new MarkdownIt();
-
-function stripInvalidXmlChars(str: string): string {
-	return str.replace(
-		// biome-ignore lint/suspicious/noControlCharactersInRegex: https://www.w3.org/TR/xml/#charsets
-		/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFDD0-\uFDEF\uFFFE\uFFFF]/g,
-		"",
-	);
-}
-
-export async function GET(context: APIContext) {
-	const blog = siteFeatures.rss ? await getSortedPosts() : [];
-	const feedSite = new URL(import.meta.env.BASE_URL, context.site ?? "https://example.com/").href;
-
-	return rss({
-		title: siteConfig.title,
-		description: siteConfig.subtitle || "No description",
-		site: feedSite,
-		items: blog.map((post) => {
-			const content =
-				typeof post.body === "string" ? post.body : String(post.body || "");
-			const cleanedContent = stripInvalidXmlChars(content);
-			return {
-				title: post.data.title,
-				pubDate: post.data.published,
-				description: post.data.description || "",
-				link: url(`/posts/${post.slug}/`),
-				content: sanitizeHtml(parser.render(cleanedContent), {
-					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
-				}),
-			};
-		}),
-		customData: `<language>${siteConfig.lang}</language>`,
-	});
+export async function GET(context: { site: string }) {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+  const feedSite = new URL(import.meta.env.BASE_URL, context.site).href;
+  const posts = siteRss ? localizeEntries(await getCollection("posts"), siteBuildLang) : [];
+  const sorted = posts
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+  return rss({
+    title: siteTitle,
+    description: siteDescription || siteTitle,
+    site: feedSite,
+    items: sorted.map((post) => ({
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.published,
+      link: `${base}/posts/${post.id}/`,
+    })),
+  });
 }

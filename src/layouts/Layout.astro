@@ -1,629 +1,188 @@
 ---
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
-import "@fontsource/roboto/700.css";
-
-import ConfigCarrier from "@components/ConfigCarrier.astro";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import Head from "../_colophon/Head.astro";
 import CodeCopy from "../_colophon/CodeCopy.astro";
 import Analytics from "../_colophon/analytics.astro";
+import ColophonCredit from "../_colophon/ColophonCredit.astro";
 import { toHtmlLang } from "../_colophon/head";
-import "../_colophon/markdown.css";
-import { profileConfig, siteAnalytics, siteConfig, siteDefaultLanguage, siteFeatures, siteLanguages, siteShareImage, siteVerification } from "@/config";
-import {
-	AUTO_MODE,
-	BANNER_HEIGHT,
-	BANNER_HEIGHT_EXTEND,
-	BANNER_HEIGHT_HOME,
-	DARK_MODE,
-	DEFAULT_THEME,
-	LIGHT_MODE,
-	PAGE_WIDTH,
-} from "../constants/constants";
-import { defaultFavicons } from "../constants/icon";
-import type { Favicon } from "../types/config";
-import { pathsEqual, url } from "../utils/url-utils";
+import { createI18n } from "../_colophon/i18n";
 import katexHref from "katex/dist/katex.css?url";
+import {
+  profileData,
+  siteAnalytics,
+  siteBuildLang,
+  siteDefaultLanguage,
+  siteDescription,
+  siteIdentity,
+  siteKatex,
+  siteLanguages,
+  siteRobots,
+  siteRss,
+  siteShareImage,
+  siteThemeHue,
+  siteTitle,
+  siteVerification,
+} from "../site";
+import { siteConfig } from "@/config/siteConfig";
+import { backgroundWallpaper } from "@/config/backgroundWallpaper";
+import { BANNER_HEIGHT, BANNER_HEIGHT_HOME, BANNER_HEIGHT_NON_HOME, BANNER_HEIGHT_NON_HOME_MIN, PAGE_WIDTH } from "@/constants/constants";
+import { isHomePage } from "@/utils/layout-utils";
+import "@/styles/main.css";
+import "@/styles/immersive-reading.css";
+import "@/styles/variables.styl";
+import "../_colophon/markdown.css";
 
 interface Props {
-	title?: string;
-	banner?: string;
-	description?: string;
-	lang?: string;
-	setOGTypeArticle?: boolean;
-	/** 文章封面，用来做分享卡片图 */
-	cover?: string;
-	publishedDate?: Date;
-	updatedDate?: Date;
-	tags?: string[];
-	noLanguageRedirect?: boolean;
-	prevUrl?: string;
-	nextUrl?: string;
+  title?: string;
+  description?: string;
+  lang?: string;
+  setOGTypeArticle?: boolean;
+  postSlug?: string;
+  postCoverImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+  hasWallpaper?: boolean;
+  publishedDate?: Date | string;
+  updatedDate?: Date | string;
+  tags?: string[];
+  prevUrl?: string;
+  nextUrl?: string;
+  noLanguageRedirect?: boolean;
 }
 
-let { title, banner, description, lang, setOGTypeArticle, cover, publishedDate, updatedDate, tags, noLanguageRedirect, prevUrl, nextUrl } = Astro.props;
+const {
+  title,
+  description,
+  lang = siteBuildLang,
+  setOGTypeArticle = false,
+  postCoverImage,
+  hasWallpaper = false,
+  publishedDate,
+  updatedDate,
+  tags,
+  prevUrl,
+  nextUrl,
+  noLanguageRedirect = false,
+} = Astro.props;
 
-// apply a class to the body element to decide the height of the banner, only used for initial page load
-// Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
-// so use Swup hooks instead to change the height immediately when a link is clicked
-const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
-
-// defines global css variables
-// why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
-const configHue = siteConfig.themeColor.hue;
-if (!banner || typeof banner !== "string" || banner.trim() === "") {
-	banner = siteConfig.banner.src;
-}
-
-// TODO don't use post cover as banner for now
-banner = siteConfig.banner.src;
-
-const enableBanner = siteConfig.banner.enable;
-
-let pageTitle: string;
-if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
-} else if (siteConfig.subtitle) {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
-} else {
-	pageTitle = siteConfig.title;
-}
-
-const favicons: Favicon[] =
-	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
-
-// const siteLang = siteConfig.lang.replace('_', '-')
-if (!lang) {
-	lang = `${siteConfig.lang}`;
-}
-
-const bannerOffsetByPosition = {
-	top: `${BANNER_HEIGHT_EXTEND}vh`,
-	center: `${BANNER_HEIGHT_EXTEND / 2}vh`,
-	bottom: "0",
-};
-const bannerOffset =
-	bannerOffsetByPosition[siteConfig.banner.position || "center"];
+const pageTitle = title ? (title === siteTitle ? title : `${title} | ${siteTitle}`) : siteTitle;
+const i18n = createI18n({ lang: siteBuildLang });
+const is404 = /\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
+const home = isHomePage(Astro.url.pathname);
+const wallpaperMode = backgroundWallpaper.mode;
+const fullscreenLayout = backgroundWallpaper.fullscreen?.layout ?? "classic";
 ---
 
-<!DOCTYPE html>
-<html lang={toHtmlLang(siteConfig.lang)} data-colophon-build-lang={siteConfig.lang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]"
+<!doctype html>
+<html
+  lang={toHtmlLang(siteBuildLang)}
+  data-colophon-build-lang={siteBuildLang}
+  data-theme="light"
+  class="bg-(--page-bg) text-[14px] md:text-[16px]"
+  data-wallpaper-mode={wallpaperMode}
+  data-fullscreen-layout={fullscreenLayout}
+  data-has-wallpaper={hasWallpaper ? "" : undefined}
+  data-tag-style={siteConfig.tagStyle ?? "pill"}
+  data-category-style={siteConfig.categoryStyle ?? "rectangle"}
+  style={`--theme-hue: ${siteThemeHue}; --hue: ${siteThemeHue};`}
 >
-	<head>
-		{siteFeatures.katex && <link rel="stylesheet" href={katexHref} />}
-		<Head
-			title={pageTitle}
-			headline={title}
-			description={description}
-			lang={siteConfig.lang}
-			siteName={siteConfig.title}
-			siteDescription={siteConfig.subtitle}
-			authorName={profileConfig.name}
-			shareImage={cover}
-			siteShareImage={siteShareImage}
-			defaultShareImage="/og-default.png"
-			prevUrl={prevUrl}
-			nextUrl={nextUrl}
-			isArticle={setOGTypeArticle}
-			publishedDate={publishedDate}
-			updatedDate={updatedDate}
-			tags={tags}
-			robots={siteFeatures.robots}
-			rss={siteFeatures.rss}
-			verification={siteVerification}
-			themeColorLight="#f5f5f5"
-			themeColorDark="#16181d"
-			languages={siteLanguages}
-			defaultLanguage={siteDefaultLanguage}
-			noLanguageRedirect={noLanguageRedirect}
-		>
-			{favicons.map(favicon => (
-				<link rel="icon"
-					  href={favicon.src.startsWith('/') ? url(favicon.src) : favicon.src}
-					  sizes={favicon.sizes}
-					  media={favicon.theme && `(prefers-color-scheme: ${favicon.theme})`}
-				/>
-			))}
-			<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
-			// Load the theme from local storage
-			let theme = DEFAULT_THEME; try { theme = localStorage.getItem('theme') || DEFAULT_THEME; } catch {}
-			switch (theme) {
-				case LIGHT_MODE:
-					document.documentElement.classList.remove('dark');
-					break
-				case DARK_MODE:
-					document.documentElement.classList.add('dark');
-					break
-				case AUTO_MODE:
-					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-						document.documentElement.classList.add('dark');
-					} else {
-						document.documentElement.classList.remove('dark');
-					}
-			}
-
-			// Load the hue from local storage
-			let hue = configHue; try { const storedHue = localStorage.getItem('hue'); if (storedHue !== null) hue = Number.parseInt(storedHue, 10); } catch {}
-			if (!Number.isFinite(hue) || hue < 0 || hue > 360) hue = configHue;
-			document.documentElement.style.setProperty('--hue', String(hue));
-
-			// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
-			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
-			offset = offset - offset % 4;
-			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
-		</script>
-			<style define:vars={{ configHue, 'page-width': `${PAGE_WIDTH}rem` }}></style>
-			<slot name="head"></slot>
-		</Head>
-	</head>
-	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
-		>
-		<a class="skip-link" href="#swup-container">{i18n(I18nKey.skipToContent)}</a>
-		<ConfigCarrier></ConfigCarrier>
-		<slot />
-
-		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
-		<div id="page-height-extend" class="hidden h-[300vh]"></div>
-		<Analytics id={siteAnalytics.id} variant="script" />
-		<CodeCopy copyLabel={i18n(I18nKey.copyCode)} copiedLabel={i18n(I18nKey.copied)} />
-</body>
+  <head>
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme") || "system";
+          var dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var hue = localStorage.getItem("hue");
+          if (hue && /^\d+(?:\.\d+)?$/.test(hue)) {
+            document.documentElement.style.setProperty("--hue", hue);
+            document.documentElement.style.setProperty("--theme-hue", hue);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    {siteKatex && <link rel="stylesheet" href={katexHref} />}
+    <Head
+      title={pageTitle}
+      headline={title || siteTitle}
+      description={description || siteDescription}
+      lang={siteBuildLang}
+      siteName={siteTitle}
+      siteDescription={siteDescription}
+      authorName={profileData.name || siteTitle}
+      shareImage={postCoverImage}
+      siteShareImage={siteShareImage}
+      defaultShareImage="/og-default.png"
+      prevUrl={prevUrl}
+      nextUrl={nextUrl}
+      isArticle={setOGTypeArticle}
+      publishedDate={publishedDate}
+      updatedDate={updatedDate}
+      tags={tags}
+      robots={siteRobots}
+      rss={siteRss}
+      verification={siteVerification}
+      themeColorLight="#f5f2ea"
+      themeColorDark="#121416"
+      languages={siteLanguages}
+      defaultLanguage={siteDefaultLanguage}
+      noLanguageRedirect={noLanguageRedirect || is404}
+    >
+      {siteIdentity.favicon ? (
+        <link rel="icon" href={siteIdentity.favicon} />
+      ) : (
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      )}
+    </Head>
+    <style
+      define:vars={{
+        configHue: siteThemeHue,
+        "page-width": `${siteConfig.pageWidth ?? PAGE_WIDTH}rem`,
+        "banner-height-home": `${BANNER_HEIGHT_HOME}vh`,
+        "banner-height-non-home": `max(${BANNER_HEIGHT_NON_HOME}vh, ${BANNER_HEIGHT_NON_HOME_MIN}px)`,
+        "banner-height": `${BANNER_HEIGHT}vh`,
+      }}
+    ></style>
+    <slot name="head" />
+  </head>
+  <body class:list={["min-h-screen", { "is-home": home }]}>
+    <a class="skip-link" href="#main-content">{i18n.t("skipToContent")}</a>
+    <div id="progress-bar"></div>
+    <div class="transition-main">
+      <slot />
+    </div>
+    <CodeCopy copyLabel={i18n.t("copyCode")} copiedLabel={i18n.t("copied")} />
+    <Analytics
+      id={siteAnalytics.id}
+      showOnSite={siteAnalytics.showOnSite}
+      variant="both"
+      path={Astro.url.pathname}
+      suffix={siteBuildLang.startsWith("zh") ? " 次阅读" : " views"}
+    />
+    <script is:inline>
+      (function () {
+        var toggles = document.querySelectorAll("[data-theme-toggle], #template-theme-toggle");
+        function apply(dark) {
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          toggles.forEach(function (btn) { btn.setAttribute("aria-pressed", String(dark)); });
+        }
+        apply(document.documentElement.classList.contains("dark"));
+        toggles.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var dark = !document.documentElement.classList.contains("dark");
+            apply(dark);
+            try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+          });
+        });
+      })();
+    </script>
+    <script>
+      import { initLayout } from "@/utils/layout-init";
+      initLayout();
+    </script>
+  </body>
 </html>
-
-<style is:global define:vars={{
-	bannerOffset,
-	'banner-height-home': `${BANNER_HEIGHT_HOME}vh`,
-	'banner-height': `${BANNER_HEIGHT}vh`,
-}}>
-@tailwind components;
-@layer components {
-	.enable-banner.is-home #banner-wrapper {
-		@apply h-[var(--banner-height-home)] translate-y-[var(--banner-height-extend)]
-	}
-	.enable-banner #banner-wrapper {
-		@apply h-[var(--banner-height-home)]
-	}
-
-	.enable-banner.is-home #banner {
-		@apply h-[var(--banner-height-home)] translate-y-0
-	}
-	.enable-banner #banner {
-		@apply h-[var(--banner-height-home)] translate-y-[var(--bannerOffset)]
-	}
-	.enable-banner.is-home #main-grid {
-		@apply translate-y-[var(--banner-height-extend)];
-	}
-	.enable-banner #top-row {
-		@apply h-[calc(var(--banner-height-home)_-_4.5rem)] transition-all duration-300
-	}
-	.enable-banner.is-home #sidebar-sticky {
-		@apply top-[calc(1rem_-_var(--banner-height-extend))]
-	}
-	.navbar-hidden {
-		@apply opacity-0 -translate-y-16
-	}
-}
-</style>
-
-<script>
-import 'overlayscrollbars/overlayscrollbars.css';
-import {
-	OverlayScrollbars,
-	// ScrollbarsHidingPlugin,
-	// SizeObserverPlugin,
-	// ClickScrollPlugin
-} from 'overlayscrollbars';
-import {applyThemeToDocument, getHue, getStoredTheme} from "../utils/setting-utils";
-import {pathsEqual, url} from "../utils/url-utils";
-import {
-	BANNER_HEIGHT,
-	BANNER_HEIGHT_HOME,
-	BANNER_HEIGHT_EXTEND,
-	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT
-} from "../constants/constants";
-import { siteConfig } from '../config';
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-
-/* Preload fonts */
-// (async function() {
-// 	try {
-// 		await Promise.all([
-// 			document.fonts.load("400 1em Roboto"),
-// 			document.fonts.load("700 1em Roboto"),
-// 		]);
-// 		document.body.classList.remove("hidden");
-// 	} catch (error) {
-// 		console.log("Failed to load fonts:", error);
-// 	}
-// })();
-
-/* TODO This is a temporary solution for style flicker issue when the transition is activated */
-/* issue link: https://github.com/withastro/astro/issues/8711, the solution get from here too */
-/* update: fixed in Astro 3.2.4 */
-/*
-function disableAnimation() {
-	const css = document.createElement('style')
-	css.appendChild(
-		document.createTextNode(
-			`*{
-              -webkit-transition:none!important;
-              -moz-transition:none!important;
-              -o-transition:none!important;
-              -ms-transition:none!important;
-              transition:none!important
-              }`
-		)
-	)
-	document.head.appendChild(css)
-
-	return () => {
-		// Force restyle
-		;(() => window.getComputedStyle(document.body))()
-
-		// Wait for next tick before removing
-		setTimeout(() => {
-			document.head.removeChild(css)
-		}, 1)
-	}
-}
-*/
-
-const bannerEnabled = !!document.getElementById('banner-wrapper')
-
-const PANEL_TRIGGERS: Record<string, string> = {
-	"display-setting": "display-settings-switch",
-	"nav-menu-panel": "nav-menu-switch",
-	"search-panel": "search-switch",
-};
-const observedPanels = new WeakSet<Element>();
-
-function syncPanelState(panel: Element) {
-	const closed = panel.classList.contains("float-panel-closed");
-	panel.toggleAttribute("inert", closed);
-	panel.setAttribute("aria-hidden", String(closed));
-	const trigger = document.getElementById(PANEL_TRIGGERS[panel.id] ?? "");
-	trigger?.setAttribute("aria-expanded", String(!closed));
-}
-
-function observePanels() {
-	for (const [panelId, triggerId] of Object.entries(PANEL_TRIGGERS)) {
-		const panel = document.getElementById(panelId);
-		const trigger = document.getElementById(triggerId);
-		if (trigger && !trigger.hasAttribute("aria-controls")) trigger.setAttribute("aria-controls", panelId);
-		if (!panel) continue;
-		syncPanelState(panel);
-		if (!observedPanels.has(panel)) {
-			observedPanels.add(panel);
-			new MutationObserver(() => syncPanelState(panel)).observe(panel, {
-				attributes: true,
-				attributeFilter: ["class"],
-			});
-		}
-	}
-}
-
-document.addEventListener("keydown", (event) => {
-	if (event.key !== "Escape") return;
-	for (const [panelId, triggerId] of Object.entries(PANEL_TRIGGERS)) {
-		const panel = document.getElementById(panelId);
-		if (!panel || panel.classList.contains("float-panel-closed")) continue;
-		const hadFocus = panel.contains(document.activeElement);
-		panel.classList.add("float-panel-closed");
-		if (hadFocus) document.getElementById(triggerId)?.focus();
-	}
-});
-
-function setClickOutsideToClose(panel: string, ignores: string[]) {
-	document.addEventListener("click", event => {
-		let panelDom = document.getElementById(panel);
-		if (!panelDom || panelDom.classList.contains("float-panel-closed")) return;
-		let tDom = event.target;
-		if (!(tDom instanceof Node)) return;		// Ensure the event target is an HTML Node
-		for (let ig of ignores) {
-			let ie = document.getElementById(ig)
-			if (ie == tDom || (ie?.contains(tDom))) {
-				return;
-			}
-		}
-		panelDom.classList.add("float-panel-closed");
-	});
-}
-setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
-setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"])
-setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"])
-
-
-function loadTheme() {
-	const theme = getStoredTheme()
-	applyThemeToDocument(theme)
-}
-
-function loadHue() {
-	const r = document.querySelector(":root") as HTMLElement
-	if (r) r.style.setProperty("--hue", String(getHue()))
-}
-
-let katexObserver: IntersectionObserver | null = null;
-
-function initCustomScrollbar() {
-	// Only enhance horizontal KaTeX overflow; never wrap <body> (it hijacks window.scrollTo).
-	katexObserver?.disconnect();
-	katexObserver = null;
-	const katexElements = document.querySelectorAll('.katex-display') as NodeListOf<HTMLElement>;
-
-	const katexObserverOptions = {
-		root: null,
-		rootMargin: '100px',
-		threshold: 0.1
-	};
-
-	const processKatexElement = (element: HTMLElement) => {
-		if (!element.parentNode) return;
-		if (element.hasAttribute('data-scrollbar-initialized')) return;
-
-		const container = document.createElement('div');
-		container.className = 'katex-display-container';
-		container.setAttribute('aria-label', i18n(I18nKey.formulaScroller));
-
-		element.parentNode.insertBefore(container, element);
-		container.appendChild(element);
-
-		OverlayScrollbars(container, {
-			scrollbars: {
-				theme: 'scrollbar-base scrollbar-auto',
-				autoHide: 'leave',
-				autoHideDelay: 500,
-				autoHideSuspend: false
-			}
-		});
-
-		element.setAttribute('data-scrollbar-initialized', 'true');
-	};
-
-	const observer = new IntersectionObserver((entries, obs) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-			processKatexElement(entry.target as HTMLElement);
-			obs.unobserve(entry.target);
-			}
-		});
-	}, katexObserverOptions);
-	katexObserver = observer;
-
-	katexElements.forEach(element => {
-		observer.observe(element);
-	});
-}
-
-function showBanner() {
-	if (!siteConfig.banner.enable) return;
-
-	const banner = document.getElementById('banner');
-	if (!banner) {
-		console.error('Banner element not found');
-		return;
-	}
-
-	banner.classList.remove('opacity-0', 'scale-105');
-}
-
-function init() {
-	// disableAnimation()()		// TODO
-	loadTheme();
-	loadHue();
-	observePanels();
-	initCustomScrollbar();
-	showBanner();
-}
-
-/* Load settings when entering the site */
-init();
-
-const setup = () => {
-	// TODO: temp solution to change the height of the banner
-/*
-	window.swup.hooks.on('animation:out:start', () => {
-		const path = window.location.pathname
-		const body = document.querySelector('body')
-		if (path[path.length - 1] === '/' && !body.classList.contains('is-home')) {
-			body.classList.add('is-home')
-		} else if (path[path.length - 1] !== '/' && body.classList.contains('is-home')) {
-			body.classList.remove('is-home')
-		}
-	})
-*/
-	window.swup.hooks.on('link:click', () => {
-		// Remove the delay for the first time page load
-		document.documentElement.style.setProperty('--content-delay', '0ms')
-
-		// prevent elements from overlapping the navbar
-		if (!bannerEnabled) {
-			return
-		}
-		let threshold = window.innerHeight * (BANNER_HEIGHT / 100) - 72 - 16
-		let navbar = document.getElementById('navbar-wrapper')
-		if (!navbar || !document.body.classList.contains('lg:is-home')) {
-			return
-		}
-		const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
-		if (scrollTop >= threshold) {
-			navbar.classList.add('navbar-hidden')
-		}
-	})
-	window.swup.hooks.on('content:replace', () => {
-		observePanels()
-		initCustomScrollbar()
-	})
-	window.swup.hooks.on('visit:start', (visit: {to: {url: string}}) => {
-		// change banner height immediately when a link is clicked
-		const bodyElement = document.querySelector('body')
-		if (pathsEqual(visit.to.url, url('/'))) {
-			bodyElement!.classList.add('lg:is-home');
-		} else {
-			bodyElement!.classList.remove('lg:is-home');
-		}
-
-		// increase the page height during page transition to prevent the scrolling animation from jumping
-		const heightExtend = document.getElementById('page-height-extend')
-		if (heightExtend) {
-			heightExtend.classList.remove('hidden')
-		}
-
-		// Hide the TOC while scrolling back to top
-		let toc = document.getElementById('toc-wrapper');
-		if (toc) {
-			toc.classList.add('toc-not-ready')
-		}
-	});
-	window.swup.hooks.on('page:view', () => {
-		// hide the temp high element when the transition is done
-		const heightExtend = document.getElementById('page-height-extend')
-		if (heightExtend) {
-			heightExtend.classList.remove('hidden')
-		}
-	});
-	window.swup.hooks.on('visit:end', (_visit: {to: {url: string}}) => {
-		setTimeout(() => {
-			const heightExtend = document.getElementById('page-height-extend')
-			if (heightExtend) {
-				heightExtend.classList.add('hidden')
-			}
-
-            // Just make the transition looks better
-            const toc = document.getElementById('toc-wrapper');
-            if (toc) {
-                toc.classList.remove('toc-not-ready')
-            }
-        }, 200)
-	});
-}
-if (window?.swup?.hooks) {
-	setup()
-} else {
-	document.addEventListener('swup:enable', setup)
-}
-
-const backToTopBtn = document.getElementById('back-to-top-btn');
-const toc = document.getElementById('toc-wrapper');
-const navbar = document.getElementById('navbar-wrapper');
-
-function scrollFunction() {
-	const viewportHeight = window.innerHeight
-	const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
-	const bannerHeight = viewportHeight * (BANNER_HEIGHT / 100)
-
-	if (backToTopBtn) {
-		const hidden = scrollTop <= bannerHeight
-		backToTopBtn.classList.toggle('hide', hidden)
-		backToTopBtn.toggleAttribute('inert', hidden)
-		backToTopBtn.setAttribute('aria-hidden', String(hidden))
-	}
-
-	if (bannerEnabled && toc) {
-		toc.classList.toggle('toc-hide', scrollTop <= bannerHeight)
-	}
-
-	if (!bannerEnabled) return
-	if (navbar) {
-		const NAVBAR_HEIGHT = 72
-		const MAIN_PANEL_EXCESS_HEIGHT = MAIN_PANEL_OVERLAPS_BANNER_HEIGHT * 16			// The height the main panel overlaps the banner
-
-		let thresholdBanner = BANNER_HEIGHT
-		if (document.body.classList.contains('lg:is-home') && window.innerWidth >= 1024) {
-			thresholdBanner = BANNER_HEIGHT_HOME
-		}
-		const threshold = viewportHeight * (thresholdBanner / 100) - NAVBAR_HEIGHT - MAIN_PANEL_EXCESS_HEIGHT - 16
-		navbar.classList.toggle('navbar-hidden', scrollTop >= threshold)
-	}
-}
-
-let scrollTicking = false
-window.addEventListener('scroll', () => {
-	if (scrollTicking) return
-	scrollTicking = true
-	requestAnimationFrame(() => {
-		scrollTicking = false
-		scrollFunction()
-	})
-}, { passive: true })
-
-let resizeTicking = false
-window.addEventListener('resize', () => {
-	if (resizeTicking) return
-	resizeTicking = true
-	requestAnimationFrame(() => {
-		resizeTicking = false
-		// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
-		let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
-		offset = offset - offset % 4;
-		document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
-		scrollFunction()
-	})
-}, { passive: true })
-scrollFunction()
-
-</script>
-
-<script>
-import PhotoSwipeLightbox from "photoswipe/lightbox"
-import "photoswipe/style.css"
-
-let lightbox: PhotoSwipeLightbox
-let pswp = import("photoswipe")
-
-function createPhotoSwipe() {
-	lightbox = new PhotoSwipeLightbox({
-		gallery: ".custom-md img, #post-cover img",
-		pswpModule: () => pswp,
-		closeSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>',
-		zoomSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>',
-		padding: { top: 20, bottom: 20, left: 20, right: 20 },
-		wheelToZoom: true,
-		arrowPrev: false,
-		arrowNext: false,
-		imageClickAction: 'close',
-		tapAction: 'close',
-		doubleTapAction: 'zoom',
-	})
-
-	lightbox.addFilter("domItemData", (itemData, element) => {
-		if (element instanceof HTMLImageElement) {
-			itemData.src = element.src
-
-			itemData.w = Number(element.naturalWidth || window.innerWidth)
-			itemData.h = Number(element.naturalHeight || window.innerHeight)
-
-			itemData.msrc = element.src
-		}
-
-		return itemData
-	})
-
-	lightbox.init()
-}
-
-const setup = () => {
-	if (!lightbox) {
-		createPhotoSwipe()
-	}
-	window.swup.hooks.on("page:view", () => {
-		createPhotoSwipe()
-	})
-
-	window.swup.hooks.on(
-		"content:replace",
-		() => {
-			lightbox?.destroy?.()
-		},
-		{ before: true },
-	)
-}
-
-if (window.swup) {
-	setup()
-} else {
-	document.addEventListener("swup:enable", setup)
-}
-</script>

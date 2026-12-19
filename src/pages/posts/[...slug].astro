@@ -1,121 +1,97 @@
 ---
-import path from "node:path";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPosts } from "@utils/content-utils";
-import { getDir, getPostUrlBySlug } from "@utils/url-utils";
+import { render } from "astro:content";
 import { Icon } from "astro-icon/components";
-import ImageWrapper from "../../components/misc/ImageWrapper.astro";
-import PostMetadata from "../../components/PostMeta.astro";
-import { siteConfig, siteDefaultLanguage } from "../../config";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import Share from "../../_colophon/Share.astro";
+import { siteBuildLang, siteDefaultLanguage } from "../../site";
 import { contentLangAttr } from "../../_colophon/localized-content";
+import { createI18n } from "../../_colophon/i18n";
+import { getSortedPosts, type PostForList } from "@/utils/content-utils";
+import { getPostUrlBySlug, getTagUrl, removeFileExtension, url } from "@/utils/url-utils";
 
 export async function getStaticPaths() {
-	const blogEntries = await getSortedPosts();
-	return blogEntries.map((entry) => ({
-		params: { slug: entry.slug },
-		props: { entry },
-	}));
+  const posts = await getSortedPosts();
+  return posts.map((entry) => ({
+    params: { slug: removeFileExtension(entry.id) },
+    props: { entry },
+  }));
 }
 
 const { entry } = Astro.props;
-const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const data = entry.data;
+const slug = removeFileExtension(entry.id);
+const i18n = createI18n({ lang: siteBuildLang });
+const t = i18n.t;
+const cover = data.cover || "";
+const coverAbs = cover ? new URL(url(cover), Astro.site ?? Astro.url).href : undefined;
 const shareUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const words = Number(remarkPluginFrontmatter?.words ?? 0);
+const minutes = Number(remarkPluginFrontmatter?.minutes ?? 0);
+const dateText = new Intl.DateTimeFormat(siteBuildLang.toLowerCase().startsWith("zh") ? "zh-CN" : "en-US", {
+  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+}).format(new Date(data.published));
+const prev = data.prevSlug ? { slug: data.prevSlug, title: data.prevTitle } : null;
+const next = data.nextSlug ? { slug: data.nextSlug, title: data.nextTitle } : null;
 ---
-<MainGridLayout banner={entry.data.cover} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings} cover={entry.data.cover} publishedDate={entry.data.published} updatedDate={entry.data.updated} tags={entry.data.tags}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-        <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
-            {}
-        ]}>
-            <!-- word count and reading time -->
-            <div class="flex flex-row text-black/60 dark:text-white/60 gap-5 mb-3 transition onload-animation">
-                <div class="flex flex-row items-center">
-                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
-                        <Icon name="material-symbols:notes-rounded"></Icon>
-                    </div>
-                    <div class="text-sm">{remarkPluginFrontmatter.words} {" " + i18n(I18nKey.wordsCount)}</div>
-                </div>
-                <div class="flex flex-row items-center">
-                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
-                        <Icon name="material-symbols:schedule-outline-rounded"></Icon>
-                    </div>
-                    <div class="text-sm">
-                        {remarkPluginFrontmatter.minutes} {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
-                    </div>
-                </div>
-            </div>
 
-            <!-- title -->
-            <div class="relative onload-animation">
-                <h1
-                    data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title"
-                    class="transition w-full block font-bold mb-3
-                    text-3xl md:text-[2.25rem]/[2.75rem]
-                    text-black/90 dark:text-white/90
-                    md:before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
-                    before:absolute before:top-[0.75rem] before:left-[-1.125rem]
-                ">
-                    {entry.data.title}
-                </h1>
-            </div>
-
-            <!-- metadata -->
-            <div class="onload-animation">
-                <PostMetadata
-                        class="mb-5"
-                        published={entry.data.published}
-                        updated={entry.data.updated}
-                        tags={entry.data.tags}
-                        category={entry.data.category}
-                ></PostMetadata>
-                {!entry.data.cover && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
-            </div>
-
-            <!-- always show cover as long as it has one -->
-
-            {entry.data.cover &&
-                <ImageWrapper id="post-cover" src={entry.data.cover} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation" loading="eager" fetchpriority="high"/>
-            }
-
-
-            <div lang={contentLangAttr(entry.data.lang, siteDefaultLanguage)}>
-                <Markdown class="mb-6 markdown-content onload-animation">
-                    <Content />
-                </Markdown>
-            </div>
-            <div class="mb-6 onload-animation">
-                <Share url={shareUrl} lang={String(siteConfig.lang)} />
-            </div>
-
-
-        </div>
+<MainGridLayout
+  title={data.title}
+  description={data.description || data.title}
+  lang={siteBuildLang}
+  setOGTypeArticle={true}
+  postSlug={slug}
+  postCoverImage={coverAbs}
+  publishedDate={data.published}
+  updatedDate={data.updated}
+  tags={data.tags}
+  headings={headings}
+  bannerPostMeta={{ title: data.title, description: data.description, published: data.published, updated: data.updated, words, minutes }}
+>
+  <article class="card-base px-6 md:px-9 py-7 mx-auto w-full max-w-4xl" lang={contentLangAttr(data.lang, siteDefaultLanguage)}>
+    <header class="mb-6">
+      <h1 class="text-3xl md:text-[2.25rem] font-bold leading-tight mb-3">{data.title}</h1>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm opacity-70">
+        <time datetime={new Date(data.published).toISOString()}>{dateText}</time>
+        {Number.isFinite(words) && words > 0 && (
+          <span data-reading-words={String(words)} data-reading-minutes={String(minutes)}>
+            {siteBuildLang.startsWith("zh") ? `${words} 字 · 约 ${minutes} 分钟` : `${words} words · ${minutes} min read`}
+          </span>
+        )}
+        {data.tags.length > 0 && (
+          <span class="flex flex-wrap gap-2">
+            {data.tags.map((tag: string) => (
+              <a class="tag-pill transition hover:opacity-80" href={getTagUrl(tag)}>#{tag}</a>
+            ))}
+          </span>
+        )}
+      </div>
+      {data.description && <p class="mt-4 text-base opacity-75 leading-relaxed">{data.description}</p>}
+    </header>
+    {cover && (
+      <div class="mb-6 overflow-hidden rounded-2xl" id="post-cover">
+        <img src={cover} alt={data.title} loading="eager" decoding="async" class="w-full h-auto object-cover" />
+      </div>
+    )}
+    <div class="prose colophon-prose max-w-none">
+      <Content />
     </div>
-
-    <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        {entry.data.nextSlug ? (
-            <a href={getPostUrlBySlug(entry.data.nextSlug)} class="w-full font-bold overflow-hidden active:scale-95">
-                <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4">
-                    <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)]" />
-                    <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                        {entry.data.nextTitle}
-                    </div>
-                </div>
-            </a>
-        ) : <span class="hidden md:block" aria-hidden="true"></span>}
-
-        {entry.data.prevSlug ? (
-            <a href={getPostUrlBySlug(entry.data.prevSlug)} class="w-full font-bold overflow-hidden active:scale-95">
-                <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-end gap-4">
-                    <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                        {entry.data.prevTitle}
-                    </div>
-                    <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)]" />
-                </div>
-            </a>
-        ) : <span class="hidden md:block" aria-hidden="true"></span>}
+    <div class="article-share mt-8 pt-6 border-t border-black/10 dark:border-white/15">
+      <Share url={shareUrl} lang={siteBuildLang} />
     </div>
-
+    {(prev || next) && (
+      <nav class="mt-8 pt-6 border-t border-black/10 dark:border-white/15 flex flex-wrap items-center justify-between gap-3 text-sm">
+        {prev ? (
+          <a class="inline-flex items-center gap-1 text-(--primary) hover:underline" href={getPostUrlBySlug(prev.slug)}>
+            <Icon name="material-symbols:arrow-back" /> {prev.title}
+          </a>
+        ) : <span />}
+        {next ? (
+          <a class="inline-flex items-center gap-1 text-(--primary) hover:underline" href={getPostUrlBySlug(next.slug)}>
+            {next.title} <Icon name="material-symbols:arrow-forward" />
+          </a>
+        ) : <span />}
+      </nav>
+    )}
+  </article>
 </MainGridLayout>

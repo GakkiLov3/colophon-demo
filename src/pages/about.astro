@@ -1,31 +1,33 @@
 ---
 import { getCollection, render } from "astro:content";
-import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import SocialLinks from "../_colophon/SocialLinks.astro";
+import Markdown from "@components/misc/Markdown.astro";
+import { profileConfig, siteConfig, siteDefaultLanguage } from "../config";
 import { contentLangAttr, findLocalizedEntry } from "../_colophon/localized-content";
-import { createI18n } from "../_colophon/i18n";
-import { profileData, siteBuildLang, siteDefaultLanguage } from "../site";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
 
-const i18n = createI18n({ lang: siteBuildLang });
-const t = i18n.t;
-const aboutEntry = findLocalizedEntry(await getCollection("spec"), "about", siteBuildLang);
-const rendered = aboutEntry ? await render(aboutEntry) : null;
-const Content = aboutEntry && aboutEntry.body && aboutEntry.body.trim() ? rendered?.Content : undefined;
+const aboutPost = findLocalizedEntry(await getCollection("spec"), "about", siteConfig.lang);
+const rendered = aboutPost ? await render(aboutPost) : null;
+const Content = aboutPost && aboutPost.body && aboutPost.body.trim() ? rendered?.Content : undefined;
 ---
-
-<MainGridLayout title={t("about")} description={profileData.bio || profileData.tagline}>
-  <article class="card-base px-6 md:px-9 py-7 mx-auto w-full max-w-4xl">
-    <h1 class="text-3xl md:text-[2.25rem] font-bold leading-tight mb-4">{t("about")}</h1>
-    {profileData.avatar && (
-      <div class="mb-5">
-        <img src={profileData.avatar} alt={profileData.name || ""} width="88" height="88" loading="lazy" decoding="async" class="w-22 h-22 rounded-full object-cover" />
-      </div>
-    )}
-    <div class="prose colophon-prose max-w-none" lang={contentLangAttr(aboutEntry?.data.lang, siteDefaultLanguage)}>
-      {Content ? <Content /> : <p>{profileData.bio || profileData.tagline || profileData.name}</p>}
+<MainGridLayout title={i18n(I18nKey.about)} description={profileConfig.bio || i18n(I18nKey.about)}>
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 px-9 py-6 relative w-full">
+            <h1 class="transition w-full block font-bold mb-4 text-3xl text-black/90 dark:text-white/90">
+                {i18n(I18nKey.about)}
+            </h1>
+            {Content ? (
+                <div lang={contentLangAttr(aboutPost?.data.lang, siteDefaultLanguage)}>
+                    <Markdown class="mt-2">
+                        <Content />
+                    </Markdown>
+                </div>
+            ) : (
+                <p class="mt-2 text-black/75 dark:text-white/75 leading-relaxed">
+                    {profileConfig.bio || profileConfig.name}
+                </p>
+            )}
+        </div>
     </div>
-    <div class="mt-6">
-      <SocialLinks profile={profileData} class="colophon-social" itemClass="colophon-social-item" linkClass="colophon-social-link" />
-    </div>
-  </article>
 </MainGridLayout>

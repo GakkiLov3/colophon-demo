@@ -1,11 +1,7 @@
 # build output
-dist-test/
 dist/
-playwright-report/
-test-results/
-
-# generated vndb covers
-public/vndb-covers/
+# multilingual build staging
+.build/
 
 # generated types
 .astro/
@@ -35,19 +31,3 @@ yarn.lock
 # ide
 .idea
 *.iml
-
-# docs
-Firefly-docs/
-
-# lite 版本
-Firefly-Lite/
-
-cache/
-package/
-.obsidian/
-
-# vibe coding
-.codex*
-.claude
-.mimocode
-.workbuddy

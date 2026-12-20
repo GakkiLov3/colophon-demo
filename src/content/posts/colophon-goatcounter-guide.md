@@ -18,7 +18,7 @@ Colophon「站点」→「访问」里有两个容易混淆的输入：
 
 ## 第一步：注册 GoatCounter 并拿到站点代码
 
-1. 打开 https://www.goatcounter.com/ ，注册账号并创建一个站点。
+1. 打开 [https://www.goatcounter.com/](https://www.goatcounter.com/)，注册账号并创建一个站点。
 2. 注册时填写的站点代码（Site code / subdomain）就是你的统计子域名前缀。例如填 `your-site`，后台地址就是 `https://your-site.goatcounter.com`。
 3. 登录后台，确认能看到统计面板。记下这个代码：不要带 `https://`，不要带 `.goatcounter.com`，只需要中间的短名字。
 
@@ -45,7 +45,7 @@ Colophon「站点」→「访问」里有两个容易混淆的输入：
 - 访客数据保存在你自己的 GoatCounter 账号；Colophon 不代理统计请求，也不保存任何访客数据。
 - 只读 API key 只存在当前标签页的 sessionStorage，不会进入站点仓库或发布提交；不要把它贴到文章、截图或公开 issue 里。
 - 不填 GoatCounter 站点代码或不填 key 都不影响网站访问与发布；统计只是可选增强。
-- GoatCounter 的注册方式、套餐和界面文案可能调整，以你登录后看到的页面为准；官方帮助在 https://www.goatcounter.com/help/ ，API 说明在 https://www.goatcounter.com/help/api 。
+- GoatCounter 的注册方式、套餐和界面文案可能调整，以你登录后看到的页面为准；官方帮助在 [https://www.goatcounter.com/help/](https://www.goatcounter.com/help/)，API 说明在 [https://www.goatcounter.com/help/api](https://www.goatcounter.com/help/api)。
 
 ## 常见问题
 

@@ -8,7 +8,7 @@ lang: "en"
 translationOf: "colophon-search-console-guide"
 ---
 
-This guide walks through submitting a Colophon site to Google and Bing. There are only two stages: prove the site is yours (site verification), then ask search engines to index it. You only need two external tools, Google Search Console and Bing Webmaster Tools. The site works fine without verification codes; search engines just will not actively index it.
+This guide walks through submitting a Colophon site to Google and Bing. There are only two stages: prove the site is yours (site verification), then ask search engines to index it. You only need two external tools, Google Search Console and Bing Webmaster Tools. The site works fine without verification codes, and search engines may still discover and index it; verification lets you submit URLs and check crawl status in their dashboards, but it is not a requirement for going live or being indexed.
 
 ## Before you start
 
@@ -18,7 +18,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 
 ## Google: Search Console verification
 
-1. Open Google Search Console (https://search.google.com/search-console/welcome) and sign in with a Google account.
+1. Open Google Search Console ([https://search.google.com/search-console/welcome](https://search.google.com/search-console/welcome)) and sign in with a Google account.
 2. Choose the URL prefix property type, paste the full site address, and continue. A GitHub Pages address with a repository path fits URL prefix; do not choose Domain.
 3. Under verification methods, choose HTML tag. Google shows something like:
 
@@ -33,7 +33,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 
 ## Bing: Webmaster Tools verification
 
-1. Open Bing Webmaster Tools (https://www.bing.com/webmasters), sign in with a Microsoft account, and add the site.
+1. Open Bing Webmaster Tools ([https://www.bing.com/webmasters](https://www.bing.com/webmasters)), sign in with a Microsoft account, and add the site.
 2. If Google is already verified, Bing usually offers a shortcut to import from Google Search Console. You can also add the URL manually and choose HTML Meta Tag verification.
 3. Bing shows a snippet like:
 

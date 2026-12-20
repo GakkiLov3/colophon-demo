@@ -19,7 +19,7 @@ Colophon Site → Visits has two inputs that are easy to confuse:
 
 ## Step 1: Sign up for GoatCounter and get the site code
 
-1. Open https://www.goatcounter.com/ and create an account and site.
+1. Open [https://www.goatcounter.com/](https://www.goatcounter.com/) and create an account and site.
 2. The site code (Site code / subdomain) you choose during signup is your analytics subdomain prefix. For example, `your-site` gives you the dashboard at `https://your-site.goatcounter.com`.
 3. Sign in and confirm you can see the stats dashboard. Note the code: no `https://`, no `.goatcounter.com` — just the short name in the middle.
 
@@ -46,7 +46,7 @@ Colophon Site → Visits has two inputs that are easy to confuse:
 - Visitor data stays in your own GoatCounter account. Colophon does not proxy analytics requests or store any visitor data.
 - The read-only API key lives only in the current tab's sessionStorage and never enters the site repository or publish commits. Never paste it into posts, screenshots, or public issues.
 - Leaving the GoatCounter site code or key empty does not affect site access or publishing; analytics is optional.
-- GoatCounter's signup flow, plans, and UI labels may change; follow what you see after signing in. Official help is at https://www.goatcounter.com/help/ and API docs are at https://www.goatcounter.com/help/api .
+- GoatCounter's signup flow, plans, and UI labels may change; follow what you see after signing in. Official help is at [https://www.goatcounter.com/help/](https://www.goatcounter.com/help/) and API docs are at [https://www.goatcounter.com/help/api](https://www.goatcounter.com/help/api).
 
 ## FAQ
 

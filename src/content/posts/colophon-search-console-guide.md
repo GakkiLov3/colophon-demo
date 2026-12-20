@@ -7,7 +7,7 @@ cover: ""
 lang: "zh_CN"
 ---
 
-这篇教程讲怎么把 Colophon 做的网站提交给 Google 和 Bing。流程只有两步：先证明网站是你的（站长验证），再请搜索引擎收录。整个过程只用到两个站外工具：Google Search Console 和 Bing Webmaster Tools；不填验证码网站也能正常访问，只是搜索引擎不会主动收录。
+这篇教程讲怎么把 Colophon 做的网站提交给 Google 和 Bing。流程只有两步：先证明网站是你的（站长验证），再请搜索引擎收录。整个过程只用到两个站外工具：Google Search Console 和 Bing Webmaster Tools。不填验证码网站也能正常访问，搜索引擎也可能自行发现并收录；站长验证只是让你能在后台提交网址、查看抓取状态，并不是上线或收录的前提。
 
 ## 开始前
 
@@ -17,7 +17,7 @@ lang: "zh_CN"
 
 ## Google：Search Console 验证
 
-1. 打开 Google Search Console（https://search.google.com/search-console/welcome），用 Google 账号登录。
+1. 打开 Google Search Console（[https://search.google.com/search-console/welcome](https://search.google.com/search-console/welcome)），用 Google 账号登录。
 2. 选择「网址前缀」资源类型，把网站完整地址粘贴进去并继续。带仓库路径的 GitHub Pages 地址适合用「网址前缀」，不要选「网域」。
 3. 在验证方式里选「HTML 标记」。Google 会显示一段类似下面的代码：
 
@@ -28,11 +28,11 @@ lang: "zh_CN"
 4. **只复制 `content="…"` 引号里的那一串值**（例如 `AbCdEf123...`），不要复制整个 `<meta>` 标签，也不要把引号一起复制。
 5. 回到 Colophon 工作台，打开「站点」→「搜索引擎」，把这段值粘贴到「Google 验证码」，点页面底部的「保存主题设置」。保存会触发一次构建，大约一分钟后生效。
 6. 等构建成功后刷新线上网站，查看页面源代码，搜索 `google-site-verification`，确认标签里的值和你粘贴的一致。
-7. 回到 Search Console 点「验证」。通过后可以在「网址检查」里输入首页或文章地址，点「请求建立索引」。搜索引擎需要时间抓取，不会立刻出现在搜索结果里。
+7. 回到 Search Console 点「验证」。通过后可以在「网址检查」里输入首页或文章地址，点「请求编入索引」。搜索引擎需要时间抓取，不会立刻出现在搜索结果里。
 
 ## Bing：Webmaster Tools 验证
 
-1. 打开 Bing Webmaster Tools（https://www.bing.com/webmasters），用 Microsoft 账号登录并添加网站。
+1. 打开 Bing Webmaster Tools（[https://www.bing.com/webmasters](https://www.bing.com/webmasters)），用 Microsoft 账号登录并添加网站。
 2. 如果 Google 已经验证，Bing 通常提供从 Google Search Console 导入的快捷方式；也可以手动添加网址，在验证方式里选「HTML Meta 标记」。
 3. Bing 会给出类似下面的一段代码：
 

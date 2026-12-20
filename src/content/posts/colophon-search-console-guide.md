@@ -33,7 +33,7 @@ lang: "zh_CN"
 
 ![Google Search Console 的「验证所有权」窗口，展开「其他验证方法」里的 HTML 标记](/uploads/guide-search-console-html-tag-2026-12-20.png)
 
-*Google Search Console 的「验证所有权」窗口：展开「其他验证方法」里的「HTML 标记」，复制显示的 meta 标签。*
+*Google Search Console 的「验证所有权」窗口：展开「其他验证方法」里的「HTML 标记」，只复制 meta 标签里 content 的值。*
 
 ## Bing：Webmaster Tools 验证
 
@@ -50,7 +50,7 @@ lang: "zh_CN"
 
 ![Bing Webmaster Tools 验证方式窗口，HTML Meta Tag 已展开并显示 msvalidate.01 meta 标签](/uploads/guide-bing-meta-tag-2026-12-20.png)
 
-*Bing Webmaster Tools 的 HTML Meta Tag 验证方式：展开后复制 msvalidate.01 的 meta 标签。*
+*Bing Webmaster Tools 的 HTML Meta Tag 验证方式：展开后只复制 msvalidate.01 的 meta 标签里 content 的值。*
 
 ## 为什么验证后还是搜不到？
 

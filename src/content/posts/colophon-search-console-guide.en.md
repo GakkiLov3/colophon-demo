@@ -34,7 +34,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 
 ![Google Search Console Verify ownership dialog with the HTML tag verification method expanded](/uploads/guide-search-console-html-tag-2026-12-20.png)
 
-*Google Search Console's Verify ownership dialog: expand HTML tag under Other verification methods and copy the meta tag shown.*
+*Google Search Console's Verify ownership dialog: expand HTML tag under Other verification methods and copy only the value inside content from the meta tag shown.*
 
 ## Bing: Webmaster Tools verification
 
@@ -51,7 +51,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 
 ![Bing Webmaster Tools verification methods dialog with HTML Meta Tag expanded showing the msvalidate.01 meta tag](/uploads/guide-bing-meta-tag-2026-12-20.png)
 
-*Bing Webmaster Tools' HTML Meta Tag verification method: expand it and copy the msvalidate.01 meta tag.*
+*Bing Webmaster Tools' HTML Meta Tag verification method: expand it and copy only the value inside content from the msvalidate.01 meta tag.*
 
 ## Why can't I find the site after verifying?
 

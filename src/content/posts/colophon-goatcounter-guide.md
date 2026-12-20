@@ -13,14 +13,18 @@ lang: "zh_CN"
 
 Colophon「站点」→「访问」里有两个容易混淆的输入：
 
-- **GoatCounter 站点代码**：你在 GoatCounter 注册时选的短名字，也就是 `https://<代码>.goatcounter.com` 里的 `<代码>`，例如 `your-site`。它会保存到站点仓库设置中，用来决定统计脚本向哪个 GoatCounter 账号发送页面访问。
+- **GoatCounter 站点代码**：你在 GoatCounter 注册时填写的账号名（Account name），也就是 `https://<代码>.goatcounter.com` 里的 `<代码>`，例如 `your-site`。它会保存到站点仓库设置中，用来决定统计脚本向哪个 GoatCounter 账号发送页面访问；已有账号可以在 GoatCounter 的 Settings 页查看 Code。
 - **只读 API key**：用来让 Colophon 工作台读取统计数字的令牌。它**只保存在当前浏览器标签页的 sessionStorage**，不会写进 GitHub 仓库；刷新页面后仍会保留，关闭标签页后需要重新填写。
 
 ## 第一步：注册 GoatCounter 并拿到站点代码
 
-1. 打开 [https://www.goatcounter.com/](https://www.goatcounter.com/)，注册账号并创建一个站点。
-2. 注册时填写的站点代码（Site code / subdomain）就是你的统计子域名前缀。例如填 `your-site`，后台地址就是 `https://your-site.goatcounter.com`。
+1. 打开 [https://www.goatcounter.com/](https://www.goatcounter.com/)，点 Sign up 注册账号并创建一个站点。注册页的 **Account name** 就是统计地址前缀（见下图），Site domain 可以留空。
+2. 注册时填写的「Account name」（账号名）就是你的统计地址前缀。例如填 `your-site`，后台地址就是 `https://your-site.goatcounter.com`。已有账号可在 GoatCounter 的 Settings 页查看 `Code`。
 3. 登录后台，确认能看到统计面板。记下这个代码：不要带 `https://`，不要带 `.goatcounter.com`，只需要中间的短名字。
+
+![GoatCounter 注册页：Account name 决定 https://[account-name].goatcounter.com 地址](/uploads/guide-goatcounter-signup-2026-12-20.png)
+
+*GoatCounter 注册页：填写 Account name（决定统计地址）；Site domain 可选，Email 用于密码重置。*
 
 ## 第二步：在 Colophon 填站点代码并发布
 
@@ -33,12 +37,16 @@ Colophon「站点」→「访问」里有两个容易混淆的输入：
 
 ## 第三步：生成只读 API key 并在工作台查看报表
 
-1. 在 GoatCounter 后台打开「设置 → API」（Settings → API）。
-2. 创建一个只读权限的 API token / key，复制生成的值。只读权限足够读取统计数字，不需要写权限。
+1. 在 GoatCounter 后台点右上角的账号名（例如 `your-site@`）进入 Preferences，再点顶部的「API」；也可以直接打开 `https://<代码>.goatcounter.com/user/api`。
+2. 在「Add new API Token」里填写 Name（例如 `colophon-studio`），Permissions 只勾选 `Read statistics`，Access to sites 保持默认的 `All sites`（或只选你的站点），点「Add new」生成并复制 token。只读统计权限已经足够；不需要勾选 Record pageviews、Create sites、Update sites 等写权限。
 3. 回到 Colophon「站点」→「访问」，把 key 粘贴到「只读 API key（只存在这台电脑的这个标签页）」。
 4. 点「记住到本标签页」，看到「已记住」提示。需要清除时点「忘记」；刷新页面后 key 仍在，关闭标签页后会消失，需要重新粘贴。
 5. 填好站点代码和 key 后，概览页的访问面板会读取并显示今天、7 天和总计数据；也可以点「打开完整报表 ↗」直接去 GoatCounter 后台看详细来源和页面排行。
 6. 如果阅读数开关已打开，文章页底部会在构建上线后显示阅读次数；刚发布的文章数据可能还没回来。
+
+![GoatCounter 的 Add new API Token 表单：Name 填 colophon-studio，Permissions 只勾选 Read statistics](/uploads/guide-goatcounter-api-token-2026-12-20.png)
+
+*GoatCounter 的 API 页面（账号菜单 → Preferences → API）：权限只勾选 Read statistics 即可。*
 
 ## 隐私与数据边界
 

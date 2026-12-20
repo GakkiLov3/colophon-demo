@@ -15,6 +15,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 - Publish the site first and make sure the live URL opens (for example `https://your-username.github.io/your-repo/`).
 - Copy the full site URL from the Overview or browser address bar, including the leading `https://`.
 - A verification code is public `<meta>` tag content, not a password, and it never exposes your GitHub token.
+- The dashboard screenshots below come from the current UI; Google and Bing may update their layouts, so follow what you see after signing in.
 
 ## Google: Search Console verification
 
@@ -31,6 +32,10 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 6. Wait for the build to finish, reload the live site, view the page source, and search for `google-site-verification` to confirm the tag contains the same value.
 7. Return to Search Console and click Verify. Once verified, use URL Inspection on the home page or a post URL and choose Request indexing. Search engines need time to crawl; results will not appear immediately.
 
+![Google Search Console Verify ownership dialog with the HTML tag verification method expanded](/uploads/guide-search-console-html-tag-2026-12-20.png)
+
+*Google Search Console's Verify ownership dialog: expand HTML tag under Other verification methods and copy the meta tag shown.*
+
 ## Bing: Webmaster Tools verification
 
 1. Open Bing Webmaster Tools ([https://www.bing.com/webmasters](https://www.bing.com/webmasters)), sign in with a Microsoft account, and add the site.
@@ -43,6 +48,10 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 
 4. Again, **copy only the value inside `content`**, paste it into Colophon Site → Search engines → Bing verification, click Save theme settings, and wait for the build.
 5. Return to Bing Webmaster Tools and verify. After that you can submit a sitemap or inspect URLs.
+
+![Bing Webmaster Tools verification methods dialog with HTML Meta Tag expanded showing the msvalidate.01 meta tag](/uploads/guide-bing-meta-tag-2026-12-20.png)
+
+*Bing Webmaster Tools' HTML Meta Tag verification method: expand it and copy the msvalidate.01 meta tag.*
 
 ## Why can't I find the site after verifying?
 

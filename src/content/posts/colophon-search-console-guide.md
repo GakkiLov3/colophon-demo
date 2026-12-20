@@ -14,6 +14,7 @@ lang: "zh_CN"
 - 网站已经发布过，并且线上能打开（例如 `https://你的用户名.github.io/你的仓库/`）。
 - 从站点概览或浏览器地址栏复制完整网址，包含开头的 `https://`。
 - 验证码是公开的 `<meta>` 标签内容，不是密码，也不会泄露你的 GitHub 账号 token。
+- 教程里的后台截图来自当前版本；Google 和 Bing 的界面可能更新，以你登录后看到的页面为准。
 
 ## Google：Search Console 验证
 
@@ -30,6 +31,10 @@ lang: "zh_CN"
 6. 等构建成功后刷新线上网站，查看页面源代码，搜索 `google-site-verification`，确认标签里的值和你粘贴的一致。
 7. 回到 Search Console 点「验证」。通过后可以在「网址检查」里输入首页或文章地址，点「请求编入索引」。搜索引擎需要时间抓取，不会立刻出现在搜索结果里。
 
+![Google Search Console 的「验证所有权」窗口，展开「其他验证方法」里的 HTML 标记](/uploads/guide-search-console-html-tag-2026-12-20.png)
+
+*Google Search Console 的「验证所有权」窗口：展开「其他验证方法」里的「HTML 标记」，复制显示的 meta 标签。*
+
 ## Bing：Webmaster Tools 验证
 
 1. 打开 Bing Webmaster Tools（[https://www.bing.com/webmasters](https://www.bing.com/webmasters)），用 Microsoft 账号登录并添加网站。
@@ -42,6 +47,10 @@ lang: "zh_CN"
 
 4. 同样**只复制 `content` 引号里的值**，填入 Colophon「站点」→「搜索引擎」→「Bing 验证码」，点「保存主题设置」，等待构建完成。
 5. 回到 Bing Webmaster Tools 点验证。通过后可以继续提交站点地图或检查 URL。
+
+![Bing Webmaster Tools 验证方式窗口，HTML Meta Tag 已展开并显示 msvalidate.01 meta 标签](/uploads/guide-bing-meta-tag-2026-12-20.png)
+
+*Bing Webmaster Tools 的 HTML Meta Tag 验证方式：展开后复制 msvalidate.01 的 meta 标签。*
 
 ## 为什么验证后还是搜不到？
 

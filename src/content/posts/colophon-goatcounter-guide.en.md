@@ -14,14 +14,18 @@ This guide shows how to connect a Colophon site to GoatCounter analytics. Visito
 
 Colophon Site → Visits has two inputs that are easy to confuse:
 
-- **GoatCounter site code**: the short name you chose when signing up for GoatCounter — the `<code>` in `https://<code>.goatcounter.com`, for example `your-site`. It is stored in your site repository settings and tells the analytics script which GoatCounter account receives page views.
+- **GoatCounter site code**: the Account name you chose when signing up for GoatCounter — the `<code>` in `https://<code>.goatcounter.com`, for example `your-site`. It is stored in your site repository settings and tells the analytics script which GoatCounter account receives page views. On an existing account you can check Code on the GoatCounter Settings page.
 - **Read-only API key**: a token that lets the Colophon studio read your stats. It is **kept only in this browser tab's sessionStorage** and never written to the GitHub repository; it survives page reloads, but closing the tab means entering it again.
 
 ## Step 1: Sign up for GoatCounter and get the site code
 
-1. Open [https://www.goatcounter.com/](https://www.goatcounter.com/) and create an account and site.
-2. The site code (Site code / subdomain) you choose during signup is your analytics subdomain prefix. For example, `your-site` gives you the dashboard at `https://your-site.goatcounter.com`.
+1. Open [https://www.goatcounter.com/](https://www.goatcounter.com/), click Sign up, and create an account and site. On the signup form, Account name becomes your analytics address prefix (see below); Site domain is optional.
+2. The Account name you enter during signup is your analytics address prefix. For example, `your-site` gives you the dashboard at `https://your-site.goatcounter.com`. On an existing account, check Code on the Settings page.
 3. Sign in and confirm you can see the stats dashboard. Note the code: no `https://`, no `.goatcounter.com` — just the short name in the middle.
+
+![GoatCounter signup form: Account name determines your https://[account-name].goatcounter.com address](/uploads/guide-goatcounter-signup-2026-12-20.png)
+
+*GoatCounter signup: choose an Account name (your analytics address prefix); Site domain is optional and Email is used for password resets.*
 
 ## Step 2: Enter the site code in Colophon and publish
 
@@ -34,12 +38,16 @@ Colophon Site → Visits has two inputs that are easy to confuse:
 
 ## Step 3: Create a read-only API key and view reports in the studio
 
-1. In the GoatCounter dashboard, open Settings → API.
-2. Create an API token / key with read-only permission and copy the generated value. Read-only is enough to read stats; it does not need write access.
+1. In the GoatCounter dashboard, click your account name at the top right (for example `your-site@`) to open Preferences, then choose API at the top. You can also open `https://<code>.goatcounter.com/user/api` directly.
+2. In Add new API Token, enter a Name (for example `colophon-studio`), tick only `Read statistics` under Permissions, leave Access to sites at the default `All sites` (or select just your site), then click Add new and copy the token. Read statistics is all you need; do not enable Record pageviews, Create sites, Update sites, or other write permissions.
 3. Back in Colophon Site → Visits, paste the key into Read-only API key (kept in this tab only).
 4. Click Keep for this tab and wait for the Kept badge. Click Forget to clear it; the key survives reloads but closing the tab drops it, so paste it again when needed.
 5. With both the site code and key filled in, the Overview visits panel reads and shows today, 7 days, and total numbers. You can also click Open the full report ↗ to view sources and top pages directly in GoatCounter.
 6. If Show read counts on posts is on, post pages show read counts after the next build goes live; brand-new posts may not have data yet.
+
+![GoatCounter Add new API Token form with Name colophon-studio and only Read statistics ticked](/uploads/guide-goatcounter-api-token-2026-12-20.png)
+
+*GoatCounter's API page (account menu → Preferences → API): tick only Read statistics.*
 
 ## Privacy and data boundaries
 

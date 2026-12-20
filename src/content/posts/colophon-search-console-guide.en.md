@@ -50,7 +50,7 @@ This guide walks through submitting a Colophon site to Google and Bing. There ar
 - Saving settings in Colophon does not notify Search Console or Bing automatically; click Verify in the corresponding dashboard.
 - Crawling and indexing take time — anywhere from days to weeks. Check crawl status in Search Console or Bing.
 - If Let search engines index the site is off, pages output `noindex, nofollow` and search engines will not index them. Keep the switch on.
-- Extra whitespace or pasting the entire `<meta>` tag makes verification fail. Keep only the value inside `content`.
+- Pasting the entire `<meta>` tag or including quotation marks makes verification fail. Keep only the value inside `content`.
 
 ## Related settings
 

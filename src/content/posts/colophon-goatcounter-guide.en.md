@@ -15,7 +15,7 @@ This guide shows how to connect a Colophon site to GoatCounter analytics. Visito
 Colophon Site → Visits has two inputs that are easy to confuse:
 
 - **GoatCounter site code**: the short name you chose when signing up for GoatCounter — the `<code>` in `https://<code>.goatcounter.com`, for example `your-site`. It is stored in your site repository settings and tells the analytics script which GoatCounter account receives page views.
-- **Read-only API key**: a token that lets the Colophon studio read your stats. It is **kept only in this browser tab's sessionStorage** and never written to the GitHub repository; reloading or closing the tab means entering it again.
+- **Read-only API key**: a token that lets the Colophon studio read your stats. It is **kept only in this browser tab's sessionStorage** and never written to the GitHub repository; it survives page reloads, but closing the tab means entering it again.
 
 ## Step 1: Sign up for GoatCounter and get the site code
 
@@ -37,7 +37,7 @@ Colophon Site → Visits has two inputs that are easy to confuse:
 1. In the GoatCounter dashboard, open Settings → API.
 2. Create an API token / key with read-only permission and copy the generated value. Read-only is enough to read stats; it does not need write access.
 3. Back in Colophon Site → Visits, paste the key into Read-only API key (kept in this tab only).
-4. Click Keep for this tab and wait for the Kept badge. Click Forget to clear it; reloading or closing the tab drops the key, so paste it again when needed.
+4. Click Keep for this tab and wait for the Kept badge. Click Forget to clear it; the key survives reloads but closing the tab drops it, so paste it again when needed.
 5. With both the site code and key filled in, the Overview visits panel reads and shows today, 7 days, and total numbers. You can also click Open the full report ↗ to view sources and top pages directly in GoatCounter.
 6. If Show read counts on posts is on, post pages show read counts after the next build goes live; brand-new posts may not have data yet.
 
@@ -51,5 +51,5 @@ Colophon Site → Visits has two inputs that are easy to confuse:
 ## FAQ
 
 - **I entered the code but see no data.** Make sure settings were saved and the build finished, visit the live site rather than a local preview, and refresh GoatCounter afterwards. Repeated visits from the same visitor in a short period may be deduplicated or filtered.
-- **The Overview still says it is empty after I entered a key.** Confirm the key is read-only, has no extra whitespace, and the site code matches your GoatCounter subdomain exactly. After reloading the tab, click Keep for this tab again.
+- **The Overview still says it is empty after I entered a key.** Confirm the key is read-only, has no extra whitespace, and the site code matches your GoatCounter subdomain exactly. If you clicked Forget or closed the tab, paste it again and click Keep for this tab.
 - **I switched browser or computer.** The read-only key is not synced across devices; generate or paste it again. The site code is saved in the repository settings and stays put.

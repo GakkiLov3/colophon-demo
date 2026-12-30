@@ -18,10 +18,15 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+    env:
+      REPO_NAME: ${{ github.event.repository.name }}
+      REPO_OWNER: ${{ github.repository_owner }}
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # 主题文件还没复制进来时，这次提交不该发红
       - id: check
@@ -33,12 +38,12 @@ jobs:
         if: steps.check.outputs.ready == '1'
         run: |
           node -e 'const m=require("./.site.json");const b=m.build;console.log("PM="+b.packageManager);console.log("NODE_VERSION="+b.node);console.log("BUILD_CMD="+b.command);console.log("OUT_DIR="+b.output);console.log("REWRITE_BASE="+(b.rewriteBase?"1":"0"))' >> "$GITHUB_ENV"
-          REPO_LC=$(printf '%s' "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')
-          OWNER_LC=$(printf '%s' "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          REPO_LC=$(printf '%s' "$REPO_NAME" | tr '[:upper:]' '[:lower:]')
+          OWNER_LC=$(printf '%s' "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')
           if [ "$REPO_LC" = "${OWNER_LC}.github.io" ]; then
             echo "BASE_PATH=/" >> "$GITHUB_ENV"
           else
-            echo "BASE_PATH=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"
+            echo "BASE_PATH=/${REPO_NAME}/" >> "$GITHUB_ENV"
           fi
           echo "SITE_URL=https://${OWNER_LC}.github.io" >> "$GITHUB_ENV"
 

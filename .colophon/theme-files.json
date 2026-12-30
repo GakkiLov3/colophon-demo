@@ -75,7 +75,7 @@
     "src/constants/icon.ts",
     "src/constants/languages.ts",
     "src/constants/link-presets.ts",
-    "src/content/config.ts",
+    "src/content.config.ts",
     "src/content/notes/20261216-1200.md",
     "src/content/posts/hello-world.md",
     "src/content/projects/sample-project.md",
